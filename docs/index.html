@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedScheme = localStorage.getItem('rc-color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Reel-Creator" />
+  <meta name="theme-color" content="#10131a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d97706'/%3E%3Cpath d='M25 18l22 14-22 14V18z' fill='%23fff8eb'/%3E%3C/svg%3E" />
+  <title>Reel-Creator · Live Studio Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f3ed, #0d1017);
+      --bg-elev: light-dark(#ffffff, #151924);
+      --bg-soft: light-dark(#eee9df, #1d2230);
+      --bg-chip: light-dark(#ebe5da, #23293a);
+      --border: light-dark(rgba(28, 25, 23, 0.12), rgba(255, 255, 255, 0.10));
+      --border-strong: light-dark(rgba(28, 25, 23, 0.22), rgba(255, 255, 255, 0.18));
+      --text: light-dark(#18181b, #f3f4f6);
+      --text-muted: light-dark(#57534e, #9ca3af);
+      --text-faint: light-dark(#78716c, #6b7280);
+      --accent: light-dark(#b45309, #f59e0b);
+      --accent-soft: light-dark(rgba(217, 119, 6, 0.12), rgba(245, 158, 11, 0.16));
+      --accent-text: light-dark(#92400e, #fcd34d);
+      --ok: light-dark(#15803d, #22c55e);
+      --ok-soft: light-dark(rgba(22, 163, 74, 0.12), rgba(34, 197, 94, 0.15));
+      --warn: light-dark(#b45309, #fbbf24);
+      --warn-soft: light-dark(rgba(217, 119, 6, 0.14), rgba(251, 191, 36, 0.15));
+      --info: light-dark(#0369a1, #38bdf8);
+      --info-soft: light-dark(rgba(2, 132, 199, 0.12), rgba(56, 189, 248, 0.15));
+      --danger: light-dark(#be123c, #fb7185);
+      --danger-soft: light-dark(rgba(225, 29, 72, 0.11), rgba(251, 113, 133, 0.15));
+      --shadow: light-dark(0 1px 2px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.35));
+      --shadow-lg: light-dark(0 18px 50px rgba(0,0,0,0.18), 0 22px 60px rgba(0,0,0,0.55));
+      --radius: 14px;
+      --radius-sm: 10px;
+      --target-size: 32px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      scroll-padding-top: calc(7.5rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--info); text-decoration: none; overflow-wrap: anywhere; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: var(--font-mono); overflow-wrap: anywhere; }
+
+    h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+
+    :where(button, select, input, textarea, [role="button"]) {
+      font: inherit;
+      color: inherit;
+    }
+
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), label:has(input[type="checkbox"], input[type="radio"])) {
+      min-block-size: var(--target-size);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    button:hover { background: var(--bg-soft); border-color: var(--border-strong); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: light-dark(#ffffff, #0d1017);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: light-dark(#92400e, #fbbf24);
+      color: light-dark(#ffffff, #0d1017);
+    }
+
+    .icon-btn {
+      min-inline-size: var(--target-size);
+      padding: 0.4rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem max(1rem, env(safe-area-inset-right, 0px)) 0.5rem max(1rem, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: grid;
+      place-items: center;
+      color: #fff8eb;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: none;
+    }
+
+    .sync-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex: none;
+    }
+    .dot.live { background: var(--ok); }
+    .dot.err { background: var(--danger); }
+    .dot.pulse { animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .spin svg { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Theme icon visibility */
+    .theme-icon-dark { display: none; }
+    .theme-icon-light { display: inline-flex; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark { display: inline-flex; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: none; }
+
+    /* Tablist */
+    .tablist-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 max(0.75rem, env(safe-area-inset-right, 0px)) 0 max(0.75rem, env(safe-area-inset-left, 0px));
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.25rem;
+      scroll-snap-type: inline proximity;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.65rem 0.9rem;
+      white-space: nowrap;
+      min-block-size: 44px;
+    }
+    .tab-btn:hover { background: var(--bg-soft); color: var(--text); border-radius: 8px 8px 0 0; }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent-text);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.35rem 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) calc(3rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    .panel-inner { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .card-title { font-size: 0.95rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .card-meta { font-size: 0.75rem; color: var(--text-muted); }
+
+    .grid { display: grid; gap: 0.85rem; }
+    .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+
+    @media (min-width: 680px) {
+      .grid-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+    .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-info { background: var(--info-soft); color: var(--info); }
+    .b-danger { background: var(--danger-soft); color: var(--danger); }
+    .b-neutral { background: var(--bg-chip); color: var(--text-muted); }
+
+    /* Gate Hero Banner */
+    .banner {
+      border-radius: var(--radius);
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .banner.warn {
+      border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+      background: linear-gradient(135deg, var(--warn-soft), var(--bg-elev) 75%);
+    }
+    .banner.ok {
+      border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+      background: linear-gradient(135deg, var(--ok-soft), var(--bg-elev) 75%);
+    }
+    .banner-text { min-width: 0; flex: 1 1 240px; }
+    .banner-title { font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .banner-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* Filter chips & search */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.4rem;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .search-input, .field-input, .field-select, .field-textarea {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .search-wrap { flex: 1 1 220px; max-width: 100%; }
+    @media (min-width: 680px) { .search-wrap { max-width: 300px; } }
+
+    /* Alert / List rows */
+    .list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .list-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.8rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .list-row-main { min-width: 0; flex: 1; }
+    .list-row-title { font-size: 0.88rem; font-weight: 600; }
+    .list-row-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.12rem; }
+
+    /* Interactive Workflow Map */
+    .flow-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.4rem;
+    }
+    .flow-svg { display: block; width: 100%; min-width: 760px; height: auto; }
+    .flow-node { cursor: pointer; }
+    .flow-node rect { transition: filter 0.15s ease, stroke-width 0.15s ease; }
+    .flow-node:hover rect, .flow-node:focus-visible rect { filter: brightness(1.08); stroke-width: 2.5px; }
+
+    /* Agent / Idea / Style Cards */
+    .item-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .item-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .item-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.48rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      flex: none;
+    }
+    .item-title { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+    .item-desc { font-size: 0.83rem; color: var(--text-muted); }
+    .item-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+
+    .hook-quote {
+      font-size: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      border-inline-start: 3px solid var(--accent);
+      background: var(--bg-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+
+    .swatch-row { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      flex: none;
+    }
+
+    /* Capability meter bar */
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.info { background: var(--info); }
+    .bar-fill.danger { background: var(--danger); }
+
+    /* Responsive Table (modern-web-guidance container query pattern) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+    table.rc-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.82rem;
+    }
+    table.rc-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+    table.rc-table th, table.rc-table td {
+      padding: 0.6rem 0.7rem;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.rc-table thead th {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.rc-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--bg-elev);
+      font-weight: 600;
+    }
+
+    @container (width < 640px) {
+      table.rc-table, table.rc-table thead, table.rc-table tbody, table.rc-table tr, table.rc-table th, table.rc-table td {
+        display: block;
+      }
+      table.rc-table thead { display: none; }
+      table.rc-table tr {
+        margin-block-end: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--bg-soft);
+      }
+      table.rc-table tbody th {
+        position: static;
+        background: var(--bg-chip);
+        font-size: 0.85rem;
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      table.rc-table td {
+        padding: 0.45rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      table.rc-table td:last-child { border-bottom: 0; }
+      table.rc-table td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Form Grid in Gate tab */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    @media (min-width: 720px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label.field-lbl { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    @media (min-width: 520px) {
+      .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .check-item input { accent-color: var(--accent); width: 17px; height: 17px; flex: none; margin: 0; }
+
+    .code-box {
+      background: light-dark(#18181b, #090b10);
+      color: #f3f4f6;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    /* Native Modal Dialog */
+    dialog.rc-dialog {
+      width: min(640px, calc(100vw - 1.5rem));
+      max-height: calc(100dvh - 2rem);
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
+      overflow: auto;
+    }
+    dialog.rc-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      z-index: 2;
+    }
+    .dialog-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .dialog-section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
+
+    /* Small helpers */
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .kv { background: var(--bg-soft); padding: 0.55rem 0.65rem; border-radius: 8px; border: 1px solid var(--border); }
+    .kv-k { font-size: 0.72rem; color: var(--text-muted); }
+    .kv-v { font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 0.08rem; }
+
+    .mono-sm { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+    .row-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: light-dark(#18181b, #f3f4f6);
+      color: light-dark(#ffffff, #0d1017);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: calc(100vw - 2rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      text-align: center;
+      padding-top: 0.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .sync-label-text { display: none; }
+      .sync-pill { padding: 0.3rem; min-inline-size: 28px; min-block-size: 28px; justify-content: center; }
+      .brand-title { font-size: 0.92rem; }
+      .brand { flex: 1; }
+      .topbar-inner { padding-inline: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Reel-Creator Studio</div>
+          <div class="brand-sub">The Storyteller · <span id="lastSyncShort">Snapshot Dec 30</span></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-pill" id="syncPill" title="Live GitHub sync status">
+          <span class="dot" id="syncDot"></span>
+          <span class="sync-label-text" id="syncLabel">Snapshot</span>
+        </span>
+        <button type="button" class="icon-btn" id="syncBtn" aria-label="Sync live data from GitHub" title="Sync now">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="tablist-wrap">
+      <div class="tablist" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" data-panel="panel-overview">Overview</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-agents" aria-selected="false" data-panel="panel-agents">Agents (8)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-styles" aria-selected="false" data-panel="panel-styles">Styles &amp; Media</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-ideas" aria-selected="false" data-panel="panel-ideas">Ideas (18)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">Gate &amp; Sync</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <div class="panel-inner">
+        <div class="banner warn" id="gateBanner">
+          <div class="banner-text">
+            <div class="banner-title">
+              <span>Pre-Render Gate:</span>
+              <span class="badge b-warn">AWAITING CONFIRMATION</span>
+              <span class="badge b-info" id="prBadge">PR #1 OPEN</span>
+            </div>
+            <div class="banner-desc">Agents 04, 05 &amp; 06 are paused until you approve Story, Language, Font, Animation &amp; Transitions. PR #1 stays unmerged until you approve.</div>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn-primary" data-goto-tab="tab-gate">Open Gate Builder</button>
+          </div>
+        </div>
+
+        <div class="grid grid-kpi" id="kpiGrid"></div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live Alerts &amp; Delta</h2>
+              <span class="badge b-warn" id="alertCountBadge">4 items</span>
+            </div>
+            <div class="list" id="alertsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Automation &amp; Next Intake</h2>
+              <span class="badge b-ok">Active Cron</span>
+            </div>
+            <div class="list" id="scheduleList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Current Studio Capabilities</h2>
+            <span class="card-meta">HyperFrames · Whisper · Piper · Rhubarb · FFmpeg</span>
+          </div>
+          <div class="grid grid-3" id="capabilitiesGrid"></div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">GitHub Live Activity</h2>
+              <a href="https://github.com/Devduttjoshi/Reel-Creator" target="_blank" rel="noopener" class="card-meta">Devduttjoshi/Reel-Creator ↗</a>
+            </div>
+            <div class="list" id="githubFeed"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">PR #1 Status (Unmerged)</h2>
+              <a href="https://github.com/Devduttjoshi/Reel-Creator/pull/1" target="_blank" rel="noopener" class="card-meta">View PR #1 ↗</a>
+            </div>
+            <div id="prSummaryBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AGENTS -->
+    <section id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden="until-found">
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">8-Agent Orchestration Map</h2>
+            <span class="card-meta">Tap any node to inspect specs</span>
+          </div>
+          <div class="flow-scroll" role="region" aria-label="Agent workflow diagram" tabindex="0">
+            <svg class="flow-svg" viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reel-Creator 8-agent production workflow">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65"/>
+                </marker>
+                <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+                </marker>
+              </defs>
+
+              <!-- Top lane: Continuous Intake -->
+              <rect x="14" y="10" width="852" height="72" rx="12" fill="currentColor" opacity="0.045" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+              <text x="28" y="29" font-size="11" font-weight="700" fill="currentColor" opacity="0.6">CONTINUOUS INTAKE · TWICE DAILY (9:00 AM &amp; 9:00 PM IST)</text>
+
+              <g class="flow-node" data-agent-id="08" tabindex="0" role="button" aria-label="Inspect Agent 08 Periodic Intake">
+                <rect x="28" y="38" width="262" height="36" rx="8" fill="#0369a1" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="159" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">08 · Periodic Intake &amp; Cataloger</text>
+              </g>
+              <line x1="290" y1="56" x2="322" y2="56" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="326" y="38" width="248" height="36" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+              <text x="450" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">style catalog/ (manifest + md)</text>
+              <line x1="574" y1="56" x2="606" y2="56" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="610" y="38" width="238" height="36" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+              <text x="729" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">script ideas/ (18 original)</text>
+
+              <!-- Dashed links to main lane -->
+              <path d="M 450 74 L 450 98 L 222 98 L 222 116" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+              <path d="M 729 74 L 729 98 L 352 98 L 352 116" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+              <!-- Main Lane: Pre-production & Gate -->
+              <g class="flow-node" data-agent-id="01" tabindex="0" role="button" aria-label="Inspect Agent 01 Environment Setup">
+                <rect x="20" y="120" width="122" height="62" rx="10" fill="#15803d" fill-opacity="0.18" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="32" y="142" font-size="11" font-weight="700" fill="#22c55e">01 · READY</text>
+                <text x="32" y="159" font-size="12" font-weight="700" fill="currentColor">Env Setup</text>
+                <text x="32" y="173" font-size="10.5" fill="currentColor" opacity="0.65">Stack &amp; tools</text>
+              </g>
+              <line x1="142" y1="151" x2="159" y2="151" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#arr)"/>
+
+              <g class="flow-node" data-agent-id="02" tabindex="0" role="button" aria-label="Inspect Agent 02 Reference Style Analyst">
+                <rect x="162" y="120" width="122" height="62" rx="10" fill="#15803d" fill-opacity="0.18" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="174" y="142" font-size="11" font-weight="700" fill="#22c55e">02 · READY</text>
+                <text x="174" y="159" font-size="12" font-weight="700" fill="currentColor">Style Analyst</text>
+                <text x="174" y="173" font-size="10.5" fill="currentColor" opacity="0.65">Refs &amp; pacing</text>
+              </g>
+              <line x1="284" y1="151" x2="301" y2="151" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#arr)"/>
+
+              <g class="flow-node" data-agent-id="03" tabindex="0" role="button" aria-label="Inspect Agent 03 Script Writer">
+                <rect x="304" y="120" width="116" height="62" rx="10" fill="#15803d" fill-opacity="0.18" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="316" y="142" font-size="11" font-weight="700" fill="#22c55e">03 · READY</text>
+                <text x="316" y="159" font-size="12" font-weight="700" fill="currentColor">Script Writer</text>
+                <text x="316" y="173" font-size="10.5" fill="currentColor" opacity="0.65">Hooks &amp; beats</text>
+              </g>
+              <line x1="420" y1="151" x2="437" y2="151" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+
+              <!-- Gate -->
+              <g class="flow-node" data-goto-tab="tab-gate" tabindex="0" role="button" aria-label="Open Pre-Render Gate">
+                <rect x="440" y="114" width="102" height="74" rx="12" fill="#d97706" fill-opacity="0.24" stroke="#f59e0b" stroke-width="2.2"/>
+                <text x="491" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#f59e0b">HARD GATE</text>
+                <text x="491" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Pre-Render</text>
+                <text x="491" y="172" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor" opacity="0.8">User Approval</text>
+              </g>
+              <line x1="542" y1="151" x2="559" y2="151" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arrAmber)"/>
+
+              <!-- Gated production -->
+              <g class="flow-node" data-agent-id="04" tabindex="0" role="button" aria-label="Inspect Agent 04 Audio Voiceover">
+                <rect x="562" y="120" width="96" height="62" rx="10" fill="#b45309" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="572" y="142" font-size="10.5" font-weight="700" fill="#fbbf24">04 · GATED</text>
+                <text x="572" y="159" font-size="12" font-weight="700" fill="currentColor">Audio &amp; VO</text>
+                <text x="572" y="173" font-size="10" fill="currentColor" opacity="0.65">TTS + Whisper</text>
+              </g>
+              <line x1="658" y1="151" x2="672" y2="151" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <g class="flow-node" data-agent-id="05" tabindex="0" role="button" aria-label="Inspect Agent 05 Visuals & Composition">
+                <rect x="675" y="120" width="96" height="62" rx="10" fill="#b45309" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="685" y="142" font-size="10.5" font-weight="700" fill="#fbbf24">05 · GATED</text>
+                <text x="685" y="159" font-size="12" font-weight="700" fill="currentColor">Visuals</text>
+                <text x="685" y="173" font-size="10" fill="currentColor" opacity="0.65">HyperFrames</text>
+              </g>
+              <line x1="771" y1="151" x2="784" y2="151" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <g class="flow-node" data-agent-id="06" tabindex="0" role="button" aria-label="Inspect Agent 06 Render & Delivery">
+                <rect x="787" y="120" width="80" height="62" rx="10" fill="#b45309" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="795" y="142" font-size="10.5" font-weight="700" fill="#fbbf24">06 · GATED</text>
+                <text x="795" y="159" font-size="12" font-weight="700" fill="currentColor">Render</text>
+                <text x="795" y="173" font-size="10" fill="currentColor" opacity="0.65">Drive MP4</text>
+              </g>
+
+              <!-- QA loop -->
+              <g class="flow-node" data-agent-id="07" tabindex="0" role="button" aria-label="Inspect Agent 07 QA & Integrity Auditor">
+                <rect x="526" y="206" width="268" height="44" rx="10" fill="#15803d" fill-opacity="0.18" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="540" y="225" font-size="11" font-weight="700" fill="#22c55e">07 · READY — QA &amp; Integrity Auditor</text>
+                <text x="540" y="241" font-size="10.2" fill="currentColor" opacity="0.72">Re-verifies probes, safe zone, hashes &amp; PR #1</text>
+              </g>
+              <path d="M 827 182 L 827 228 L 796 228" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arr)"/>
+              <path d="M 723 206 L 723 184" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+              <text x="728" y="199" font-size="9.5" fill="#fb7185" font-weight="700">Fix loop</text>
+              <text x="24" y="232" font-size="11" fill="currentColor" opacity="0.55">Tip: Editable YAML specs live in Drive Reel-Creator/agents/*.md</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="agentFilters" role="group" aria-label="Filter agents by status">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="chip" data-filter="ready" aria-pressed="false">Ready (4)</button>
+            <button type="button" class="chip" data-filter="gated" aria-pressed="false">Gated (3)</button>
+            <button type="button" class="chip" data-filter="scheduled" aria-pressed="false">Scheduled (1)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2" id="agentsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STYLES & MEDIA -->
+    <section id="panel-styles" role="tabpanel" aria-labelledby="tab-styles" hidden="until-found">
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Production Style Groups</h2>
+            <span class="card-meta">5 cataloged + 1 new uncataloged Drive folder</span>
+          </div>
+          <div class="grid grid-2" id="stylesGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Honest Gap Analysis: References vs House Exports</h2>
+            <span class="card-meta">Measured benchmarks → Next render targets</span>
+          </div>
+          <div class="table-wrapper" role="region" aria-label="Gap analysis comparison table" tabindex="0">
+            <table class="rc-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>References (DeUX / v1 / v2)</th>
+                  <th>House Exports (Sher / Topiwala)</th>
+                  <th>Next Render Target</th>
+                </tr>
+              </thead>
+              <tbody id="gapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Media Library (Drive + GitHub)</h2>
+            <span class="card-meta" id="mediaCountMeta">19 videos</span>
+          </div>
+          <div class="toolbar" style="margin-bottom:0.75rem;">
+            <div class="chips" id="mediaFilters" role="group" aria-label="Filter videos">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-filter="export" aria-pressed="false">Exports (3)</button>
+              <button type="button" class="chip" data-filter="cataloged" aria-pressed="false">Cataloged (8)</button>
+              <button type="button" class="chip" data-filter="new" aria-pressed="false">New / Uncataloged (11)</button>
+            </div>
+            <div class="search-wrap">
+              <input type="search" id="mediaSearch" class="search-input" placeholder="Search video, style, filename…" aria-label="Search media files" />
+            </div>
+          </div>
+          <div class="table-wrapper" role="region" aria-label="Video inventory table" tabindex="0">
+            <table class="rc-table">
+              <thead>
+                <tr>
+                  <th>Video</th>
+                  <th>Style / Folder</th>
+                  <th>Role</th>
+                  <th>Size / Specs</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="mediaTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: IDEAS -->
+    <section id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden="until-found">
+      <div class="panel-inner">
+        <div class="banner ok">
+          <div class="banner-text">
+            <div class="banner-title">Top 5 Ready-to-Produce Picks</div>
+            <div class="banner-desc">Zero overlap with existing exports or references. Tap "Use in Gate" on any card to pre-fill your Pre-Render Gate brief!</div>
+          </div>
+          <button type="button" id="showTop5Btn" class="chip" aria-pressed="false">Show Top 5 Only</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="ideaFilters" role="group" aria-label="Filter script ideas by style">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All (18)</button>
+            <button type="button" class="chip" data-filter="stickman_animation" aria-pressed="false">Stickman (4)</button>
+            <button type="button" class="chip" data-filter="friendly_animals" aria-pressed="false">Animals (4)</button>
+            <button type="button" class="chip" data-filter="mughal_animation" aria-pressed="false">Mughal (3)</button>
+            <button type="button" class="chip" data-filter="mystery_animation" aria-pressed="false">Mystery (3)</button>
+            <button type="button" class="chip" data-filter="fast_story" aria-pressed="false">Fast Story (4)</button>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="ideaSearch" class="search-input" placeholder="Search title, Hindi/English hook…" aria-label="Search script ideas" />
+          </div>
+        </div>
+
+        <div class="grid grid-2" id="ideasGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GATE & SYNC -->
+    <section id="panel-gate" role="tabpanel" aria-labelledby="tab-gate" hidden="until-found">
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Interactive Pre-Render Gate Builder</h2>
+            <span class="badge b-warn">Maps 1:1 to PRE_RENDER_GATE.md</span>
+          </div>
+          <p class="item-desc" style="margin:0 0 0.9rem;">Configure your next reel right on your phone, then copy the formatted approval message or YAML snippet to paste into Antigravity. Drafts save automatically on this device.</p>
+
+          <form id="gateForm" class="form-grid" onsubmit="return false;">
+            <div class="field">
+              <label class="field-lbl" for="gStory">1. Story / Script Pick</label>
+              <select id="gStory" class="field-select"></select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gDuration">Target Duration</label>
+              <select id="gDuration" class="field-select">
+                <option value="25-30s">25–30s (punchy micro-fable)</option>
+                <option value="38-45s">38–45s (explainer / stickman)</option>
+                <option value="55-65s" selected>55–65s (tight Shorts arc)</option>
+                <option value="85-95s">85–95s (Mughal / Mystery Part 1)</option>
+                <option value="95-105s">95–105s (full moral tale)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gLang">2. Language</label>
+              <select id="gLang" class="field-select">
+                <option value="Hindi">Hindi (Devanagari VO + captions)</option>
+                <option value="Hinglish (Latin)">Hinglish (Latin captions)</option>
+                <option value="Hinglish (Devanagari)">Hinglish (Devanagari captions)</option>
+                <option value="English">English</option>
+                <option value="Bilingual captions">Bilingual (Hindi VO + Hindi &amp; English captions)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gFont">3. Font Style</label>
+              <select id="gFont" class="field-select">
+                <option value="Bold modern Devanagari sans (NotoSansDevanagari-Bold)">Bold modern Devanagari sans</option>
+                <option value="Classic storybook serif (Noto Serif Devanagari)">Classic storybook serif</option>
+                <option value="Playful rounded display">Playful rounded display</option>
+                <option value="Custom font (assets/fonts/)">Custom font</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gTransition">5. Transition Style</label>
+              <select id="gTransition" class="field-select">
+                <option value="Hard story cuts (~2.5-4s)">Hard story cuts (~2.5–4s)</option>
+                <option value="Soft cross-dissolve">Soft cross-dissolve</option>
+                <option value="Cinematic zoom cut">Cinematic zoom cut</option>
+                <option value="Directional whip / slide wipe">Directional whip / slide wipe</option>
+                <option value="Ink / radial wipe">Ink / radial wipe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gVoice">Voice Cast Mode</label>
+              <select id="gVoice" class="field-select">
+                <option value="Multi-character cast (Piper + edge-tts SwaraNeural fallback)">Multi-character cast</option>
+                <option value="Narrator-only (hi_IN-pratham-medium)">Narrator-only (pratham)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gBgm">BGM &amp; SFX</label>
+              <select id="gBgm" class="field-select">
+                <option value="Soft Raga-inspired drone/melody + SFX (sidechain ducked)">Raga melody + SFX (ducked)</option>
+                <option value="Fast rhythmic percussion / tension bed">Percussion / tension bed</option>
+                <option value="Minimal / SFX-only">Minimal / SFX-only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gDelivery">Delivery &amp; PR #1</label>
+              <select id="gDelivery" class="field-select">
+                <option value="Drive upload only · Keep PR #1 open">Drive upload only · Keep PR #1 open</option>
+                <option value="Drive + GitHub Export/ · Keep PR #1 open">Drive + GitHub Export/ · Keep PR #1 open</option>
+                <option value="Drive + GitHub Export/ · Approve PR #1 merge">Drive + GitHub Export/ · Approve PR #1 merge</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="field" style="margin-top:0.9rem;">
+            <label class="field-lbl">4. Animation Styles (select any combination)</label>
+            <div class="check-grid" id="gAnimGrid">
+              <label class="check-item"><input type="checkbox" value="2D viseme lip sync (Rhubarb A–H, X)" checked /> 2D viseme lip sync (Rhubarb)</label>
+              <label class="check-item"><input type="checkbox" value="Parallax / layered motion" checked /> Parallax / layered motion</label>
+              <label class="check-item"><input type="checkbox" value="Kinetic word-by-word karaoke captions" checked /> Kinetic karaoke captions</label>
+              <label class="check-item"><input type="checkbox" value="Dynamic comic pop / shake" /> Dynamic comic pop / shake</label>
+              <label class="check-item"><input type="checkbox" value="Subtle Ken Burns pan/zoom" /> Subtle Ken Burns pan/zoom</label>
+              <label class="check-item"><input type="checkbox" value="Stickman / 2D vector rig" /> Stickman / 2D vector rig</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:0.9rem;">
+            <label class="field-lbl" for="gCustom">Custom Title / Extra Notes (optional)</label>
+            <input id="gCustom" class="field-input" type="text" placeholder="e.g., Push captions >=240px safe zone, target 4-6 Mbps" />
+          </div>
+
+          <div class="row-wrap" style="margin-top:0.9rem;">
+            <button type="button" class="btn-primary" id="copyBriefBtn">Copy Reply Brief</button>
+            <button type="button" id="copyYamlBtn">Copy Gate YAML</button>
+            <button type="button" id="resetGateBtn">Reset Defaults</button>
+          </div>
+
+          <pre class="code-box" id="gatePreview" style="margin-top:0.75rem;"></pre>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Self-Updating Sync Settings</h2>
+              <span class="badge b-info" id="rateLimitBadge">GitHub API: Ready</span>
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr;">
+              <div class="field">
+                <label class="field-lbl" for="autoRefreshSelect">Auto-Refresh Interval (Live GitHub)</label>
+                <select id="autoRefreshSelect" class="field-select">
+                  <option value="0">Manual + on reopen</option>
+                  <option value="60000">Every 1 minute</option>
+                  <option value="300000" selected>Every 5 minutes (recommended)</option>
+                  <option value="900000">Every 15 minutes</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-lbl" for="customFeedUrl">Optional External JSON Feed URL</label>
+                <input id="customFeedUrl" class="field-input" type="url" placeholder="https://raw.githubusercontent.com/.../video_manifest.json" />
+                <span class="card-meta">Optional bridge for Drive/manifest updates (e.g. GitHub raw, Gist, or Apps Script Web App).</span>
+              </div>
+            </div>
+            <div class="row-wrap" style="margin-top:0.85rem;">
+              <button type="button" class="btn-primary" id="syncNowBtn2">Sync GitHub Now</button>
+              <button type="button" id="exportSnapBtn">Export Snapshot JSON</button>
+              <label class="chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; min-block-size:var(--target-size);">
+                Import JSON
+                <input type="file" id="importSnapInput" accept="application/json,.json" hidden />
+              </label>
+            </div>
+            <p class="card-meta" id="syncMetaDetail" style="margin:0.75rem 0 0;"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Use on Phone Without Antigravity</h2>
+              <span class="badge b-ok">Zero Backend</span>
+            </div>
+            <ol class="item-desc" style="margin:0; padding-inline-start:1.2rem; display:flex; flex-direction:column; gap:0.45rem;">
+              <li><strong>Direct HTML file:</strong> Download <code>dashboard.html</code> to your phone and open it in Chrome/Safari — works offline using the built-in snapshot and syncs live from public GitHub API when online.</li>
+              <li><strong>Best phone experience (GitHub Pages):</strong> Publish this file at <code>docs/index.html</code> (or <code>gh-pages</code>) on your public repo, open the URL on your phone, and tap <em>Add to Home Screen</em> for an instant full-screen app.</li>
+              <li><strong>Live Google Drive updates:</strong> Since Drive requires OAuth, Agent <code>08</code> (9 AM &amp; 9 PM IST) checks Drive automatically; pushing updated <code>style catalog/video_manifest.json</code> to GitHub makes this dashboard update automatically on your phone too!</li>
+            </ol>
+            <div class="card-header" style="margin:1rem 0 0.45rem;">
+              <h3 class="card-title">Pinned Drive Folder IDs</h3>
+            </div>
+            <div class="list" id="driveLinksList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Reel-Creator · The Storyteller · Standalone single-file dashboard · Works offline &amp; syncs live from GitHub</p>
+  </main>
+
+  <!-- Native Light-Dismiss Detail Dialog -->
+  <dialog id="detailDialog" class="rc-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="row-wrap" id="dialogBadges" style="margin-bottom:0.25rem;"></div>
+        <h2 id="dialogTitle" style="font-size:1.1rem;">Details</h2>
+      </div>
+      <form method="dialog" style="margin:0;">
+        <button type="submit" class="icon-btn" aria-label="Close dialog">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       VERIFIED BASELINE SNAPSHOT (captured 2026-12-30T19:08Z from live
+       GitHub Devduttjoshi/Reel-Creator + PR #1 + Google Drive Reel-Creator)
+       ===================================================================== */
+    const BASELINE_SNAPSHOT = {
+      snapshot_utc: '2026-12-30T19:08:00Z',
+      manifest_utc: '2026-12-30T16:20:00Z',
+      repo: 'Devduttjoshi/Reel-Creator',
+      repo_url: 'https://github.com/Devduttjoshi/Reel-Creator',
+      drive_root_id: '1lzCsTPUb3WjL7k_bB7Ui9Nydc60ngzfn',
+      channel_name: 'The Storyteller',
+      channel_hashtag: '#TheStoryteller',
+      gate_status: 'AWAITING USER CONFIRMATION — DO NOT RENDER',
+      pr1: {
+        number: 1,
+        title: 'Add HyperFrames, Whisper, and reel production setup',
+        branch: 'setup/hyperframes-whisper',
+        state: 'OPEN',
+        url: 'https://github.com/Devduttjoshi/Reel-Creator/pull/1',
+        updated_at: '2026-12-30T12:43:49Z',
+        commits_count: 5,
+        files: [
+          '.agents/environment.json',
+          '.agents/setup.sh',
+          '.agents/skills/reel-production/SKILL.md',
+          'Style reference/DeUXV1cocMr.mp4'
+        ]
+      },
+      commits: [
+        { branch: 'main', sha: '0b38c1f', message: 'Add Hindi Panchatantra reel: Sher Aur Khargosh', date: '2026-12-30T03:53:01Z', author: 'Antigravity' },
+        { branch: 'main', sha: '66c30be', message: 'Add files via upload (Mughal & Mystery MP4s)', date: '2026-12-30T03:11:41Z', author: 'Devduttjoshi' },
+        { branch: 'main', sha: '7bbf75e', message: 'Add Raw video, Style reference, and Export folders', date: '2026-12-30T03:09:09Z', author: 'Antigravity' },
+        { branch: 'main', sha: '338b104', message: 'Initial commit', date: '2026-12-30T03:04:01Z', author: 'Devduttjoshi' },
+        { branch: 'setup/hyperframes-whisper', sha: '5f8019c', message: 'Always upload finished reels to Google Drive Reel-Creator folder', date: '2026-12-30T12:43:46Z', author: 'Devduttjoshi' },
+        { branch: 'setup/hyperframes-whisper', sha: 'f51c05f', message: 'Use Google Drive Reel-Creator Raw Video folder for future video references', date: '2026-12-30T07:51:56Z', author: 'Devduttjoshi' },
+        { branch: 'setup/hyperframes-whisper', sha: '9a06475', message: 'Add DeUXV1cocMr reference reel, Rhubarb Lip Sync, and lip-sync/motion guide', date: '2026-12-30T04:46:46Z', author: 'Devduttjoshi' }
+      ],
+      schedules: [
+        {
+          id: 'intake_cron',
+          title: 'Agent 08 · Periodic Video Intake & Style Cataloger',
+          cron: '0 9,21 * * * (Asia/Kolkata)',
+          state: 'active',
+          desc: 'Checks Google Drive Reel-Creator & GitHub for new uploads, analyzes styles, updates video_manifest.json & script ideas.'
+        },
+        {
+          id: 'topiwala_once',
+          title: 'Topiwala Aur Bandar (one-off image quota retry)',
+          cron: 'Once · 2026-12-30 08:20 UTC',
+          state: 'error',
+          desc: 'Earlier one-off trigger entered error state; completed Topiwala_Aur_Bandar_Hindi.mp4 (113.6 MB) is already saved on Drive.'
+        }
+      ],
+      capabilities: [
+        { name: 'HyperFrames Rendering', status: 'Ready', pct: 95, detail: 'v0.10.82 HTML/CSS/SVG/GSAP → MP4 via cached headless Chrome (~10× faster than FFmpeg zoompan).' },
+        { name: 'Hindi/EN Speech Timing', status: 'Ready', pct: 92, detail: 'faster-whisper small (int8 CPU) with av>=12,<17 pinned for word-level karaoke timestamps.' },
+        { name: 'Multi-Voice Hindi TTS', status: 'Ready', pct: 90, detail: '3 offline Piper ONNX voices (pratham, rohan, priyamvada) + edge-tts hi-IN-SwaraNeural + gTTS.' },
+        { name: '2D Viseme Lip Sync', status: 'Ready', pct: 85, detail: 'Rhubarb Lip Sync v1.14.0 offline phonetic mouth cues (A–H, X) wired into GSAP timelines.' },
+        { name: 'Audio Mastering', status: 'Upgrade', pct: 72, detail: 'FFmpeg sidechain ducking + ebur128 normalization targeting -14.0 LUFS / -1.5 dBTP (fixing Sher & Topiwala gaps).' },
+        { name: 'Devanagari Typography', status: 'Ready', pct: 95, detail: 'Noto Sans/Serif Devanagari & Lohit bundled locally via @font-face (HarfBuzz/raqm shaping).' }
+      ],
+      agents: [
+        {
+          id: '01', file: '01_environment_setup.md', drive_id: '1aLx9OtGQyrsEzMkyQsub6jXFBjKdplVi',
+          name: 'Environment & Pipeline Setup', phase: 'Setup / Foundation', status: 'ready',
+          trigger: 'New machine/sandbox, missing tool, or PR #1 .agents/setup.sh update',
+          summary: 'Installs & verifies HyperFrames CLI, headless Chrome, FFmpeg, Devanagari fonts, faster-whisper (av<17), Piper Hindi voices, edge-tts, gTTS (click<8.2), yt-dlp, and Rhubarb Lip Sync v1.14.0.',
+          settings: { hyperframes: '0.10.82', whisper: 'small (int8 CPU)', av_pin: 'av>=12,<17', click_pin: 'click<8.2', rhubarb: 'v1.14.0' },
+          rules: ['Keep setup.sh idempotent (safe to run consecutively)', 'Never auto-merge PR #1', 'Verify fc-list :lang=hi and cached ONNX models']
+        },
+        {
+          id: '02', file: '02_reference_style_analyst.md', drive_id: '11mrkjgnUl2nyEZBGzXQm_OPWs5AodrmV',
+          name: 'Reference Style Analyst', phase: 'Analysis', status: 'ready',
+          trigger: 'New reference reel added or user selects a style for the next video',
+          summary: 'Probes resolution, fps, duration, loudness (volumedetect + ebur128), hard-cut pacing, 4×3/4×4 visual contact sheets, and Whisper transcripts to extract repeatable style blueprints.',
+          settings: { drive_raw_video_id: '10uGZwA-XrdrjVXYVk64PGfJR7n873FmB', contact_sheet_grid: '4x3', whisper_model: 'small', default_language_hint: 'hi' },
+          rules: ['Inspect actual pixels & audio — never guess from filenames', 'Flag watermarks, black bars, and clipping peaks', 'Compare against house exports honestly']
+        },
+        {
+          id: '03', file: '03_script_storyboard_writer.md', drive_id: '1FQbfV-pT6rpW-9cYOeLJous6bQ03I1en',
+          name: 'Script & Storyboard Writer', phase: 'Pre-Production', status: 'ready',
+          trigger: 'User picks a story/idea from script ideas/ or submits a new brief',
+          summary: 'Writes tight vertical-reel scripts opening in media res within 3 seconds, maps scene beats, character voices, shot framing, and moral/kicker lines with The Storyteller branding.',
+          settings: { channel_name: 'The Storyteller', channel_hashtag: '#TheStoryteller', default_language: 'Hindi', default_duration_preset: '55-65s', hook_max_seconds: 3.0 },
+          rules: ['Final script production waits for PRE_RENDER_GATE.md', 'Zero plot duplication with existing exports/refs', 'Include explicit moral line or circular kicker']
+        },
+        {
+          id: '04', file: '04_audio_voiceover_timing.md', drive_id: '1-fFusm-zvY-9JldzTWi66WP5nSF7Con8',
+          name: 'Audio, Voiceover & Timing', phase: 'Production — Audio', status: 'gated',
+          trigger: 'Approved script + confirmed Language & audio preferences in PRE_RENDER_GATE.md',
+          summary: 'Synthesizes multi-voice Hindi/English audio (Piper + edge-tts SwaraNeural with fallback), generates word timestamps via faster-whisper, runs Rhubarb phonetic lip-sync JSON, and masters BGM/SFX with sidechain ducking.',
+          settings: { require_approved_gate: true, narrator: 'hi_IN-pratham-medium', male_char: 'hi_IN-rohan-medium', female_char: 'hi_IN-priyamvada-medium', edge_voice: 'hi-IN-SwaraNeural', target_lufs: -14.0 },
+          rules: ['HARD STOP if PRE_RENDER_GATE.md is TBD', 'Keep Piper fallback for edge-tts WS 1006 drops', 'Master to -14.0 LUFS / -1.5 dBTP (no clipping!)']
+        },
+        {
+          id: '05', file: '05_visual_asset_composition.md', drive_id: '1BjTdev3J9bCxL2Adgwysvp1a3t6V4CDH',
+          name: 'Visual Asset & Composition Builder', phase: 'Production — Visuals', status: 'gated',
+          trigger: 'Approved storyboard, audio timing & all 4 Pre-Render Gate choices',
+          summary: 'Builds consistent 9:16 character/style assets and HyperFrames sub-compositions (one scene per file) with local @font-face Devanagari fonts, Rhubarb mouth swaps, blinks, parallax, sunbeams, and safe-zone captions.',
+          settings: { require_approved_gate: true, canvas: '1080x1920 @ 30fps', bottom_safe_zone_px: 210, target_safe_zone_px: 240, one_scene_per_subcomposition: true, forbid_bullet_u2022: true },
+          rules: ['HARD STOP if PRE_RENDER_GATE.md is TBD', 'Avoid • (U+2022) in NotoSansDevanagari-Regular', 'Check costume/prop continuity across every cut']
+        },
+        {
+          id: '06', file: '06_render_delivery.md', drive_id: '1BygqNgMlp9rrFCM1wrLJLv9RcksMmUcx',
+          name: 'Render & Delivery', phase: 'Delivery', status: 'gated',
+          trigger: 'Passing hyperframes check, approved snapshots & open gate',
+          summary: 'Iterates draft → delivery HyperFrames renders (1080×1920 yuv420p H.264 + AAC 48kHz), verifies loudness & bitrate efficiency (4–6 Mbps target), and uploads final MP4 to Google Drive Reel-Creator.',
+          settings: { require_approved_gate: true, resolution: '1080x1920 @ 30fps', pix_fmt: 'yuv420p', target_lufs: -14.0, target_true_peak_dbtp: -1.5, target_bitrate: '4–6 Mbps', always_upload_to_drive: true },
+          rules: ['HARD STOP if PRE_RENDER_GATE.md is TBD', 'Avoid Topiwala 17.4 Mbps bloat (CRF 22–24)', 'Always upload final MP4 to Drive root folder']
+        },
+        {
+          id: '07', file: '07_qa_verification_auditor.md', drive_id: '1V5EEs736KM6qKStHjjRDvO4MBn9FHeFd',
+          name: 'QA Reviewer & Integrity Auditor', phase: 'Quality & Audit', status: 'ready',
+          trigger: 'Before/after render, catalog update, PR change, or Drive sync',
+          summary: 'Independently re-verifies binaries, governance docs, video_manifest.json uniqueness/hashes, real pixel & Whisper evidence, watermark hygiene, safe zones, and PR #1 unmerged status.',
+          settings: { require_independent_evidence: true, check_pr1_remains_unmerged: true, check_pre_render_gate_respected: true, check_manifest_idempotency: true },
+          rules: ['Never trust prior prose without re-probing', 'Flag missing watermarks/continuity/clipping issues', 'Sends issues back to Agent 05 before delivery']
+        },
+        {
+          id: '08', file: '08_periodic_intake_cataloger.md', drive_id: '11PQ7NDuS4KtmGa4UD_O2sST3TBrOP3Hi',
+          name: 'Periodic Intake & Style Cataloger', phase: 'Continuous Intake', status: 'scheduled',
+          trigger: 'Twice daily (9:00 AM & 9:00 PM IST) or manual run',
+          summary: 'Idempotently scans Google Drive Reel-Creator (dynamically discovering new subfolders like Health videos/) & GitHub, hashes/analyzes only new uploads, groups styles, and appends fresh script ideas.',
+          settings: { schedule_ist: '09:00 & 21:00 IST', cron_utc: '30 3,15 * * *', max_ideas_per_video: 2, max_ideas_per_run: 6, backoff_sec: '15/30/60/90s' },
+          rules: ['Strictly non-destructive (never move/delete user files)', 'Skip unchanged drive_id + size + modifiedTime', 'Never auto-render or edit PRE_RENDER_GATE.md']
+        }
+      ],
+      styles: [
+        {
+          id: 'stickman_animation', name: 'Stickman Animation', sub: 'Hybrid 2.5D Stick-Figure Explainer',
+          status: 'active', refCount: 2, exportCount: 0, lang: 'en', wpm: '222.4', res: '720×1280 / 30fps',
+          loudness: '-14.2 LUFS · +0.1 dBFS (clip!)', pacing: '0 hard cuts (~9 morph scenes, 4.36s beat)',
+          palette: ['#48372c', '#d9a066', '#22d3ee', '#f3f4f6'],
+          notes: 'Moody depth-lit rooms, cyan X-ray cutaways, bold white outlined captions at 69–72% Y. Zero watermarks. Fix +0.1 dBTP peak in house renders. 1 newer upload awaiting catalog run!'
+        },
+        {
+          id: 'mughal_animation', name: 'Mughal Animation', sub: 'Ornate 2D Cel-Shaded Folk Drama',
+          status: 'active', refCount: 1, exportCount: 0, lang: 'hi', wpm: '115.9', res: '720×1280 / 30fps',
+          loudness: '-14.2 LUFS · -0.1 dBFS', pacing: '36 cuts (2.76s avg shot)',
+          palette: ['#1e3a5f', '#d97706', '#b29e76', '#7c2d12'],
+          notes: 'Crisp dark ink outlines, cusped arches, jali latticework, moonlit blue → dawn rose-gold → sunlit courtyard arc. No captions/watermarks. Avoid ref’s 68px right black bar.'
+        },
+        {
+          id: 'mystery_animation', name: 'Mystery Animation', sub: 'Moody 2D Rural Horror / Suspense',
+          status: 'active', refCount: 1, exportCount: 0, lang: 'hi', wpm: '~44.0', res: '720×1280 / 30fps',
+          loudness: '-14.7 LUFS · LRA 10.9 LU', pacing: '27 cuts (3.24s avg) + twist scare',
+          palette: ['#1d1f20', '#334155', '#d97706', '#991b1b'],
+          notes: 'Sparse Hindi dialogue over continuous tension bed, warm amber lantern pools in nocturnal slate/indigo villages. Exclude ref’s STORY CAFE badge & Gemini star watermark.'
+        },
+        {
+          id: 'friendly_animals', name: 'Friendly Animals', sub: '2D Cel / 3D CGI / House Slideshow',
+          status: 'active', refCount: 3, exportCount: 2, lang: 'hi', wpm: '81–174 (refs) · 135–137 (house)', res: '720p refs · 1080p house',
+          loudness: '-14.2 to -16.0 LUFS', pacing: '2.36–9.27s refs · 4.74s Topiwala',
+          palette: ['#059669', '#0ea5e9', '#d4a373', '#f59e0b'],
+          notes: '3 sub-styles: 2D cel (DeUXV1cocMr, v2), 3D CGI (v1 — watch Veo sparkle/AI badge), and house HyperFrames slideshow exports (Sher Aur Khargosh, Topiwala Aur Bandar).'
+        },
+        {
+          id: 'fast_story', name: 'Fast Story', sub: 'Pending First Reference Upload',
+          status: 'empty', refCount: 0, exportCount: 0, lang: 'hi / hinglish', wpm: 'TBD', res: 'TBD',
+          loudness: 'TBD', pacing: 'Target 22–30s micro-story',
+          palette: ['#64748b', '#94a3b8'],
+          notes: 'Drive subfolder Raw Video/Fast story/ is currently empty (0 files). 4 concept-only scripts are drafted and waiting for the first reference clip.'
+        },
+        {
+          id: 'health_videos', name: 'Health Videos (NEW)', sub: 'Uncataloged Drive Folder + Export',
+          status: 'new', refCount: 9, exportCount: 1, lang: 'hinglish (export)', wpm: 'Pending probe', res: 'Pending probe',
+          loudness: 'Pending probe', pacing: 'Awaiting Agent 08 intake',
+          palette: ['#10b981', '#06b6d4', '#f8fafc'],
+          notes: 'Discovered on Drive after the 16:20 UTC manifest! Contains 9 new reference MP4s (16:19–16:21 UTC) plus completed Vitamin_D3_Awareness_Hinglish.mp4 (9.39 MB, 17:58 UTC).'
+        }
+      ],
+      gaps: [
+        { dim: 'Animation Depth', ref: 'Full-motion acting (limbs, eyes, mouth, physics)', house: 'Static stills + pan/zoom + small icons (ZZ, bulb)', target: 'Rhubarb A–H, X lip sync, layered sprites, AI clips' },
+        { dim: 'Opening Hook (0–3s)', ref: 'Conflict/dialogue in media res (0–4s)', house: 'Slow title card + "एक समय की बात है…"', target: 'Open immediately on conflict; overlay pill' },
+        { dim: 'Cut Pacing', ref: '2.36–4.31s avg (DeUX, v2)', house: 'Sher: 0 hard cuts; Topiwala: 4.74s cuts', target: '2.5–4.5s shots + close-ups & prop inserts' },
+        { dim: 'Color Pop', ref: 'Vivid emerald/cyan + volumetric sunbeams', house: 'Warm muted olive-parchment book look', target: 'Explicit Gate choice: vivid cel vs warm book' },
+        { dim: 'Captions & Safe Zone', ref: 'Clean (no captions; 210px clear)', house: 'Rich Devanagari boxes at 211–230px (borderline)', target: 'Push bottom edge to >=240px clear' },
+        { dim: 'Loudness & Dynamics', ref: '-14.2 to -14.3 LUFS (some +0.4 dBTP clip)', house: 'Sher: -16.0 LUFS (quiet); Topiwala: LRA 2.0 (flat)', target: '-14.0 LUFS / -1.5 dBTP, LRA 5–10 LU' },
+        { dim: 'Bitrate Efficiency', ref: '1.74–2.12 Mbps (VP9)', house: 'Sher: 3.96 Mbps; Topiwala: 17.43 Mbps (bloated!)', target: 'H.264 4–6 Mbps (CRF 22–24, ~30–40 MB/55s)' },
+        { dim: 'Continuity', ref: 'Consistent (minor v2 floating cheese)', house: 'Topiwala: turban → red cap swap at 0:22', target: 'Costume/prop continuity audit in Agent 05 & 07' },
+        { dim: 'Watermark Hygiene', ref: 'v1 has Veo sparkle; Mystery has STORY CAFE', house: 'Clean (zero third-party/AI marks)', target: '100% watermark-free (#TheStoryteller only)' }
+      ],
+      videos: [
+        { name: 'Vitamin_D3_Awareness_Hinglish.mp4', folder: 'Reel-Creator/ (root)', style: 'health_videos', role: 'export', size: 9392303, specs: 'Pending probe', status: 'new', drive_id: '1VtPWpk6r4XhqaC3RtAlAI3UzyggVu-7i', modified: '2026-12-30T17:58:04Z' },
+        { name: 'Topiwala_Aur_Bandar_Hindi.mp4', folder: 'Reel-Creator/ (root)', style: 'friendly_animals', role: 'export', size: 113568486, specs: '52.1s · 1080p · 17.4 Mbps · -14.6 LUFS', status: 'cataloged', drive_id: '1oPIiPyvcEy_E2ce78rkTieMT62nA3-hc', modified: '2026-12-30T13:03:13Z' },
+        { name: 'Panchatantra_Sher_Aur_Khargosh_Hindi.mp4', folder: 'Export/ + Drive root', style: 'friendly_animals', role: 'export', size: 54256871, specs: '109.7s · 1080p · 3.96 Mbps · -16.0 LUFS', status: 'cataloged', drive_id: '1LMBq1egt-S5zG0F3-EZKjN68lLVMILjN', modified: '2026-12-30T03:55:07Z' },
+        { name: 'AQO2titU…XaMAeUNg.mp4 (Edison Balls)', folder: 'Raw Video/Stickman animation/', style: 'stickman_animation', role: 'reference', size: 7019368, specs: '39.2s · 720p · 222.4 WPM · EN', status: 'cataloged', drive_id: '1b-JEBuBgrdNM7Y_04bthWqZXKD3IMHnX', modified: '2026-12-30T15:00:54Z' },
+        { name: 'AQNtdPpp…ZcWC_UT8.mp4', folder: 'Raw Video/Stickman animation/', style: 'stickman_animation', role: 'reference', size: 9899724, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '19-_KKqelv-A-d9EHZf8VA8Ep61fQOMBo', modified: '2026-12-30T16:20:21Z' },
+        { name: 'Mughal animation.mp4 (Birbal Ki Khichdi)', folder: 'Raw Video/ + GitHub', style: 'mughal_animation', role: 'reference', size: 20626746, specs: '102.4s · 720p · 36 cuts · HI', status: 'cataloged', drive_id: '1b05oPRRR-JUlXtcGsYFOB6MVSa0-DsvI', modified: '2026-12-30T07:54:39Z' },
+        { name: 'Mystery animation style.mp4 (Horror Pt 1)', folder: 'Raw Video/ + GitHub', style: 'mystery_animation', role: 'reference', size: 12327154, specs: '90.9s · 720p · 27 cuts · HI', status: 'cataloged', drive_id: '1lcLuhmGipWvsZ5gBc487lHd53mE9c_ed', modified: '2026-12-30T07:54:59Z' },
+        { name: 'Friendly animals style.mp4 (DeUXV1cocMr)', folder: 'Raw Video/ + PR #1', style: 'friendly_animals', role: 'reference', size: 13855130, specs: '58.9s · 720p VP9 · 24 cuts · HI', status: 'cataloged', drive_id: '1WRwFzWgV269AQ38HxsK99g3QoXRwFmOn', modified: '2026-12-30T07:55:10Z' },
+        { name: 'friendly_animal_style_video_1.mp4 (3D CGI)', folder: 'Raw Video/', style: 'friendly_animals', role: 'reference', size: 27050924, specs: '102.0s · 1080p VP9 · 10 cuts · HI', status: 'cataloged', drive_id: '1TAwuW8pf1MQqld2jlOy8acKM9a5OsWTK', modified: '2026-12-30T08:01:57Z' },
+        { name: 'friendly_animal_style_video_2.mp4 (Fox/Crow)', folder: 'Raw Video/', style: 'friendly_animals', role: 'reference', size: 5607248, specs: '25.8s · 720p VP9 · 5 cuts · HI', status: 'cataloged', drive_id: '1JP0FS8cBBZRmIg-3P-BuFUpJ31IGJjMl', modified: '2026-12-30T08:02:00Z' },
+        { name: 'AQPQ3Whq…FDav3jjU.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 15809065, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1OSCWIop-qPn9parC0_VElWp4wc6tEbjW', modified: '2026-12-30T16:21:02Z' },
+        { name: 'AQMtmzX-…8-sNgD3yiI.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 12337383, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1jQz3Ew6Mh02O1L3C8sR_TKIQ4LBwHMip', modified: '2026-12-30T16:20:32Z' },
+        { name: 'AQPDfQeZ…T8N7EP6A.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 7716794, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1xUs4OMyVK1i8KhzcaHvWkQnRitp7nowP', modified: '2026-12-30T16:20:11Z' },
+        { name: 'AQPYwDsH…Ayz7d3nkw.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 7517986, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '101JUCgl0rIC3AhjXlg0eBF1fV_9zUUJ_', modified: '2026-12-30T16:20:04Z' },
+        { name: 'AQMKNCeo…j2qOxsY.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 5079040, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1mBsFkuKw5_6U0wZpF9i0L-KyPsqm05Hg', modified: '2026-12-30T16:19:53Z' },
+        { name: 'AQMMsUrx…1g7zt44k.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 3730036, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1A8fhAv3t1m09gXssKvg0J70G1Dn9nmwu', modified: '2026-12-30T16:19:46Z' },
+        { name: 'AQNgF8c3…eH3hZr5s.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 3675989, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1u3RnrsxmpAuXnQaawr-PY_BOiIrPOHhp', modified: '2026-12-30T16:19:41Z' },
+        { name: 'AQP00SVg…Ar03ay6w.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 3578808, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '14v8IYrzJ6BhvLXSRbFe1GGZchbCctMMh', modified: '2026-12-30T16:19:36Z' },
+        { name: 'AQPOa7Fu…FBniWYw.mp4', folder: 'Raw Video/Health videos/', style: 'health_videos', role: 'reference', size: 3194590, specs: 'Pending Agent 08 intake', status: 'new', drive_id: '1_XGjIvJDrbDqccnvh3Y-UebchZIuGyt8', modified: '2026-12-30T16:19:30Z' }
+      ],
+      ideas: [
+        { id: 'stickman_2', style: 'stickman_animation', styleLabel: 'Stickman #2', title: 'Why Fighter Jet Screens Look Floating in Thin Air', dur: '45s', lang: 'English', top5: true, hook: 'If a fighter pilot glances down at a screen for half a second, they’ve already flown a football field blind.', note: 'Uses cyan X-ray visual cutaway (eye lens refocusing → collimated combiner glass).' },
+        { id: 'friendly_3', style: 'friendly_animals', styleLabel: 'Animals #3', title: 'कछुआ, मेंढक और नीली बारिश (The Tortoise, the Frog & the Blue Rain)', dur: '55s', lang: 'Hindi', top5: true, hook: 'इतनी तेज़ धूप में पत्ते जोड़ रहे हो, कछुआ भाई? पागल हो गए हो क्या?', note: 'Ideal showcase for upgraded HyperFrames pipeline (4–6 Mbps, -14 LUFS, >=240px safe zone, Rhubarb lip sync).' },
+        { id: 'mughal_2', style: 'mughal_animation', styleLabel: 'Mughal #2', title: 'नगीने की असली कीमत (The Jewel Merchant & the Blind Artisan)', dur: '95s', lang: 'Hindi', top5: true, hook: 'हज़ार अशर्फियाँ दूँगा, अगर कोई इस दरबार में इस लाल की असली कीमत बता दे!', note: 'Akbar-Birbal court grandeur, torchlight→dawn arc, acoustic brass-pin twist.' },
+        { id: 'mystery_1', style: 'mystery_animation', styleLabel: 'Mystery #1', title: 'आखिरी बस का खाली टिकट (The Empty Ticket on the Last Bus — Part 1)', dur: '85s', lang: 'Hindi', top5: true, hook: 'बाबूजी, आपने पैसे तो एक ही के दिए हैं... पर आपके बगल वाले का टिकट भी कट गया है।', note: 'Sparse dialogue suspense bed (LRA 8–11 LU), clean watermark-free Part-2 cliffhanger.' },
+        { id: 'stickman_4', style: 'stickman_animation', styleLabel: 'Stickman #4', title: 'The Accidental Glue That Couldn’t Stick to Anything', dur: '44s', lang: 'English', top5: true, hook: 'In 1968, a chemist tried to invent unbreakable glue — and accidentally made the weakest one on Earth.', note: 'Lab → corkboard → yellow Post-it Note reveal formula.' },
+        { id: 'stickman_1', style: 'stickman_animation', styleLabel: 'Stickman #1', title: 'Why Airports Actually Carpet Their Floors', dur: '40s', lang: 'English', top5: false, hook: 'Stop walking for a second — notice why every airport floor hates smooth tile?', note: 'Psychology of calm spending + acoustic dampening.' },
+        { id: 'stickman_3', style: 'stickman_animation', styleLabel: 'Stickman #3', title: 'Why Grocery Stores Hide Milk in the Far Back Corner', dur: '38s', lang: 'English', top5: false, hook: 'You walked in for one carton of milk — so why are you leaving with chips and chocolate?', note: 'Isometric store floorplan cutaway with glowing path trail.' },
+        { id: 'friendly_1', style: 'friendly_animals', styleLabel: 'Animals #1', title: 'चालाक बगुला और पत्थर केकड़ा (The Heron & the Honest Crab)', dur: '60s', lang: 'Hindi', top5: false, hook: 'पानी सूखने वाला है! जो मेरे साथ नहीं उड़ेगा, वो यहीं रह जाएगा!', note: 'Classic lakeside fable with vivid teal/gold contrast.' },
+        { id: 'friendly_2', style: 'friendly_animals', styleLabel: 'Animals #2', title: 'नन्ही चींटी और खोई हुई बांसुरी (The Little Ant & the Lost Flute)', dur: '48s', lang: 'Hindi', top5: false, hook: 'हटो! ये चमकती लकड़ी मेरी है — पूरे जंगल में मुझसे बड़ा राजा कोई नहीं!', note: 'Playful musical rhythm and scale-contrast shots.' },
+        { id: 'friendly_4', style: 'friendly_animals', styleLabel: 'Animals #4', title: 'घमंडी हिरण और टूटा सींग (The Proud Stag & the Chipped Antler)', dur: '62s', lang: 'Hindi', top5: false, hook: 'मेरे सोने जैसे सींग देखो... तुम्हारे कीचड़ भरे शरीर के पास मैं पानी भी नहीं पीता!', note: 'Reflection-in-water dramatic opening framing.' },
+        { id: 'mughal_1', style: 'mughal_animation', styleLabel: 'Mughal #1', title: 'शाही खजाने की कालिख (The Soot-Stained Vessel of the Royal Treasury)', dur: '90s', lang: 'Hindi', top5: false, hook: 'बादशाह के खजाने से सौ अशर्फियाँ गायब हैं... और दरवाज़ा अंदर से बंद था!', note: 'Locked-room court mystery with oil-lamp shadows.' },
+        { id: 'mughal_3', style: 'mughal_animation', styleLabel: 'Mughal #3', title: 'तीन घड़े और सूखे कुएँ का फैसला (The Three Pots of Saffron Water)', dur: '85s', lang: 'Hindi', top5: false, hook: 'तुम्हें एक सूखे प्रांत का शासन चाहिए? तो पहले इन तीन मुरझाए पौधों को ज़िंदा करो!', note: 'Golden-hour courtyard governance fable.' },
+        { id: 'mystery_2', style: 'mystery_animation', styleLabel: 'Mystery #2', title: 'बंद घड़ी वाला स्टेशन (The Station Master’s Stopped Clock — Part 1)', dur: '90s', lang: 'Hindi', top5: false, hook: 'इस स्टेशन की घड़ी पंद्रह साल से दो बजकर सत्रह मिनट पर रुकी है... और अब दो सोलह हो रहे हैं।', note: 'Foggy railway lantern ambience & backward-ticking SFX.' },
+        { id: 'mystery_3', style: 'mystery_animation', styleLabel: 'Mystery #3', title: 'दादी की पुरानी संदूक (The Locked Brass Trunk in the Attic — Part 1)', dur: '80s', lang: 'Hindi', top5: false, hook: 'पूरे घर में मेरे सिवा कोई नहीं था... तो इस बंद संदूक के अंदर चूड़ियाँ कौन खनका रहा था?', note: 'Claustrophobic attic light beams and bangle-clink audio cue.' },
+        { id: 'fast_1', style: 'fast_story', styleLabel: 'Fast #1 (Concept)', title: 'दो सेकंड की घड़ी (The Two-Second Watch)', dur: '24s', lang: 'Hindi', top5: false, hook: 'दस लाख दूँगा — पर तुम्हारे दादा की ये बंद घड़ी अभी बेचो!', note: 'Concept-only until Raw Video/Fast story/ gets first reference.' },
+        { id: 'fast_2', style: 'fast_story', styleLabel: 'Fast #2 (Concept)', title: 'आख़िरी सिक्का (The Last Coin at Midnight)', dur: '28s', lang: 'Hindi', top5: false, hook: 'जेब में सिर्फ एक दस का सिक्का था... और सामने दो भूखे थे।', note: 'Concept-only · emotional rapid twist.' },
+        { id: 'fast_3', style: 'fast_story', styleLabel: 'Fast #3 (Concept)', title: 'टूटा हुआ कप (The Cracked Chai Cup)', dur: '22s', lang: 'Hindi', top5: false, hook: 'अरे बूढ़े, ये टेढ़ा कुल्हड़ कूड़े में फेंको — मेरी कैफ़े की इज़्ज़त खराब करोगे!', note: 'Concept-only · quick karma reversal.' },
+        { id: 'fast_4', style: 'fast_story', styleLabel: 'Fast #4 (Concept)', title: 'अंधेरे कमरे का स्विच (The Unlabeled Switch)', dur: '30s', lang: 'Hindi', top5: false, hook: 'चौकीदार बोला था, इस लाल स्विच को छूना भी मत... पर आज वो सो गया।', note: 'Concept-only · punchy suspense loop.' }
+      ],
+      drive_folders: [
+        { name: 'Reel-Creator/ (root)', id: '1lzCsTPUb3WjL7k_bB7Ui9Nydc60ngzfn', note: 'Completed reels + mirrored docs' },
+        { name: 'Raw Video/', id: '10uGZwA-XrdrjVXYVk64PGfJR7n873FmB', note: 'Reference MP4s & style folders' },
+        { name: 'Raw Video/Health videos/', id: '129al24qbj78CNmHNW7HTctAtJu2J0IhJ', note: '9 new uploads (uncataloged)' },
+        { name: 'Raw Video/Stickman animation/', id: '1ozIVNQNMGWFFMsHzVbggIGmMZLJAnRZQ', note: '2 videos (1 new uncataloged)' },
+        { name: 'Raw Video/Fast story/', id: '17sD97gXuR0LFR21VaTDZSTUI396Dri2Y', note: 'Empty placeholder folder' },
+        { name: 'agents/', id: '1z5JZICrnOkuI96Kj9vSCkQG-e8o8psWA', note: '10 editable agent .md specs' },
+        { name: 'style catalog/', id: '1r_V0B60MwcJ0fsBpz15ocx-8icKFjPYi', note: 'STYLE_CATALOG.md + manifest' },
+        { name: 'script ideas/', id: '1cH-kK1ttVjAoDRiyZTitj9MvuYS6Fbn1', note: '18 ideas across 5 .md files' },
+        { name: 'Style descriptions/', id: '16vT6JIhknTFpIXDClikVcevjlk2M9nHa', note: 'Written style guides' }
+      ]
+    };
+
+    /* =====================================================================
+       STATE & PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = 'rc_dashboard_state_v1';
+    const GATE_KEY = 'rc_gate_draft_v1';
+    const SETTINGS_KEY = 'rc_sync_settings_v1';
+
+    let state = structuredClone(BASELINE_SNAPSHOT);
+    let syncMeta = { source: 'snapshot', lastSynced: null, rateRemaining: null, error: null, newRepoFiles: [] };
+    let settings = { intervalMs: 300000, customFeedUrl: '' };
+    let refreshTimer = null;
+
+    function loadPersisted() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+        if (s && typeof s === 'object') settings = { ...settings, ...s };
+      } catch (e) {}
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (cached && cached.state && cached.syncMeta) {
+          state = cached.state;
+          syncMeta = cached.syncMeta;
+        }
+      } catch (e) {}
+    }
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, syncMeta })); } catch (e) {}
+    }
+    function persistSettings() {
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+    }
+
+    /* =====================================================================
+       UTILITIES
+       ===================================================================== */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function fmtBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return '—';
+      if (bytes >= 1e9) return (bytes / 1e9).toFixed(2) + ' GB';
+      if (bytes >= 1e6) return (bytes / 1e6).toFixed(1) + ' MB';
+      if (bytes >= 1e3) return (bytes / 1e3).toFixed(0) + ' KB';
+      return bytes + ' B';
+    }
+
+    function fmtRelTime(iso) {
+      if (!iso) return 'never';
+      const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+      if (diff < 60) return 'just now';
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return `${Math.floor(diff / 86400)}d ago`;
+    }
+
+    function fmtIST(iso) {
+      if (!iso) return '—';
+      try {
+        return new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+        }).format(new Date(iso)) + ' IST';
+      } catch (e) { return iso; }
+    }
+
+    function getNextIntakeCountdown() {
+      // Twice daily at 09:00 & 21:00 IST (03:30 & 15:30 UTC)
+      const now = new Date();
+      const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+      const targets = [3 * 60 + 30, 15 * 60 + 30, 27 * 60 + 30];
+      const next = targets.find(t => t > utcMin) ?? targets[2];
+      const minsLeft = next - utcMin;
+      const hrs = Math.floor(minsLeft / 60);
+      const mins = minsLeft % 60;
+      const slot = next === 3 * 60 + 30 || next === 27 * 60 + 30 ? '9:00 AM IST' : '9:00 PM IST';
+      return { text: `${hrs}h ${mins}m`, slot };
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text, label = 'Copied!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(label);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast(label);
+      }
+    }
+
+    /* =====================================================================
+       RENDER FUNCTIONS
+       ===================================================================== */
+    function renderAll() {
+      renderSyncHeader();
+      renderOverview();
+      renderAgents();
+      renderStyles();
+      renderGapTable();
+      renderMediaTable();
+      renderIdeas();
+      renderDriveLinks();
+      renderGatePreview();
+    }
+
+    function renderSyncHeader() {
+      const dot = $('#syncDot');
+      const label = $('#syncLabel');
+      const shortEl = $('#lastSyncShort');
+      const rateBadge = $('#rateLimitBadge');
+      const metaDetail = $('#syncMetaDetail');
+
+      dot.classList.remove('live', 'err', 'pulse');
+      if (syncMeta.source === 'live') {
+        dot.classList.add('live');
+        label.textContent = 'Live';
+        shortEl.textContent = `Synced ${fmtRelTime(syncMeta.lastSynced)}`;
+      } else if (syncMeta.source === 'syncing') {
+        dot.classList.add('pulse');
+        label.textContent = 'Syncing…';
+      } else if (syncMeta.source === 'error') {
+        dot.classList.add('err');
+        label.textContent = 'Offline';
+        shortEl.textContent = `Snapshot (${fmtRelTime(state.snapshot_utc)})`;
+      } else {
+        label.textContent = 'Snapshot';
+        shortEl.textContent = `Snapshot ${fmtIST(state.snapshot_utc).replace(', 2026', '')}`;
+      }
+
+      if (rateBadge) {
+        rateBadge.textContent = syncMeta.rateRemaining != null
+          ? `GitHub API: ${syncMeta.rateRemaining} left`
+          : 'GitHub API: Ready';
+      }
+      if (metaDetail) {
+        const lastTxt = syncMeta.lastSynced ? fmtIST(syncMeta.lastSynced) : 'Not synced live yet';
+        metaDetail.textContent = `Last live sync: ${lastTxt} · Snapshot baseline: ${fmtIST(state.snapshot_utc)}` + (syncMeta.error ? ` · Last note: ${syncMeta.error}` : '');
+      }
+    }
+
+    function renderOverview() {
+      const newCount = state.videos.filter(v => v.status === 'new').length;
+      const exportCount = state.videos.filter(v => v.role === 'export').length;
+      const readyCount = state.agents.filter(a => a.status === 'ready').length;
+      const gatedCount = state.agents.filter(a => a.status === 'gated').length;
+
+      $('#prBadge').textContent = `PR #${state.pr1.number} ${state.pr1.state}`;
+      $('#prBadge').className = `badge ${state.pr1.state === 'OPEN' ? 'b-info' : 'b-ok'}`;
+
+      $('#kpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Agent Team</div>
+          <div class="kpi-value">${state.agents.length}</div>
+          <div class="kpi-sub">${readyCount} ready · ${gatedCount} gated · 1 cron</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tracked Videos</div>
+          <div class="kpi-value">${state.videos.length}</div>
+          <div class="kpi-sub">${state.videos.length - newCount} cataloged · <strong style="color:var(--warn)">${newCount} new</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Completed Exports</div>
+          <div class="kpi-value">${exportCount}</div>
+          <div class="kpi-sub">Sher · Topiwala · Vitamin D3</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Original Script Ideas</div>
+          <div class="kpi-value">${state.ideas.length}</div>
+          <div class="kpi-sub">5 styles · 0 overlap</div>
+        </div>
+      `;
+
+      const alerts = [];
+      if (newCount > 0) {
+        alerts.push({
+          tone: 'b-warn', tag: 'NEW ON DRIVE',
+          title: `${newCount} videos uploaded after 16:20 UTC manifest`,
+          sub: 'Vitamin_D3_Awareness_Hinglish.mp4 + 9 clips in Health videos/ + 1 clip in Stickman animation/ await Agent 08 intake.',
+          action: { label: 'Inspect', tab: 'tab-styles' }
+        });
+      }
+      if (state.pr1.state === 'OPEN') {
+        alerts.push({
+          tone: 'b-info', tag: 'PR #1 OPEN',
+          title: 'setup/hyperframes-whisper remains unmerged',
+          sub: 'Contains .agents/setup.sh, reel-production SKILL.md & DeUXV1cocMr.mp4. Kept open until you approve.',
+          href: state.pr1.url
+        });
+      }
+      alerts.push({
+        tone: 'b-danger', tag: 'QUALITY GAP',
+        title: 'Export loudness & bitrate tuning needed',
+        sub: 'Topiwala_Aur_Bandar is 17.43 Mbps (target 4–6 Mbps); Sher_Aur_Khargosh is -16.0 LUFS (target -14.0 LUFS).',
+        action: { label: 'Gap table', tab: 'tab-styles' }
+      });
+      alerts.push({
+        tone: 'b-danger', tag: 'TRIGGER ERR',
+        title: 'Earlier one-off Topiwala retry errored',
+        sub: 'Scheduled 08:20 UTC trigger is in error state, though Topiwala_Aur_Bandar_Hindi.mp4 (113.6 MB) is already on Drive.'
+      });
+
+      $('#alertCountBadge').textContent = `${alerts.length} items`;
+      $('#alertsList').innerHTML = alerts.map(a => `
+        <div class="list-row">
+          <div class="list-row-main">
+            <div class="list-row-title"><span class="badge ${a.tone}" style="margin-inline-end:0.35rem;">${esc(a.tag)}</span>${esc(a.title)}</div>
+            <div class="list-row-sub">${esc(a.sub)}</div>
+          </div>
+          ${a.action ? `<button type="button" style="flex:none; font-size:0.78rem; padding:0.25rem 0.6rem;" data-goto-tab="${a.action.tab}">${esc(a.action.label)}</button>` : ''}
+          ${a.href ? `<a href="${esc(a.href)}" target="_blank" rel="noopener" style="flex:none; font-size:0.78rem; font-weight:600; padding-top:0.2rem;">Open ↗</a>` : ''}
+        </div>
+      `).join('');
+
+      const nextRun = getNextIntakeCountdown();
+      $('#scheduleList').innerHTML = `
+        <div class="list-row" style="border-color:color-mix(in srgb, var(--ok) 40%, transparent);">
+          <div class="list-row-main">
+            <div class="list-row-title">Next Agent 08 Run: ${esc(nextRun.slot)}</div>
+            <div class="list-row-sub">Countdown: <strong>${esc(nextRun.text)}</strong> · cron <code>0 9,21 * * *</code> (Asia/Kolkata)</div>
+          </div>
+          <span class="badge b-ok">Active</span>
+        </div>
+        ${state.schedules.map(s => `
+          <div class="list-row">
+            <div class="list-row-main">
+              <div class="list-row-title">${esc(s.title)}</div>
+              <div class="list-row-sub">${esc(s.cron)} — ${esc(s.desc)}</div>
+            </div>
+            <span class="badge ${s.state === 'active' ? 'b-ok' : 'b-danger'}">${esc(s.state)}</span>
+          </div>
+        `).join('')}
+      `;
+
+      $('#capabilitiesGrid').innerHTML = state.capabilities.map(c => `
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.8rem; display:flex; flex-direction:column; gap:0.45rem;">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <strong style="font-size:0.86rem;">${esc(c.name)}</strong>
+            <span class="badge ${c.status === 'Ready' ? 'b-ok' : 'b-warn'}">${esc(c.status)}</span>
+          </div>
+          <div class="bar-track" aria-label="${esc(c.name)} readiness ${c.pct}%">
+            <div class="bar-fill ${c.status === 'Ready' ? 'ok' : ''}" style="width:${c.pct}%"></div>
+          </div>
+          <div class="item-desc" style="font-size:0.78rem;">${esc(c.detail)}</div>
+        </div>
+      `).join('');
+
+      $('#githubFeed').innerHTML = state.commits.slice(0, 7).map(c => `
+        <div class="list-row">
+          <div class="list-row-main">
+            <div class="list-row-title">${esc(c.message)}</div>
+            <div class="list-row-sub"><code>${esc(c.sha)}</code> · ${esc(c.branch)} · ${esc(c.author)} · ${fmtRelTime(c.date)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const pr = state.pr1;
+      $('#prSummaryBox').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <strong style="font-size:0.9rem;">#${pr.number} · ${esc(pr.title)}</strong>
+            <span class="badge ${pr.state === 'OPEN' ? 'b-info' : 'b-ok'}">${esc(pr.state)}</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv"><div class="kv-k">Branch</div><div class="kv-v" style="font-size:0.78rem;"><code>${esc(pr.branch)}</code></div></div>
+            <div class="kv"><div class="kv-k">Commits / Files</div><div class="kv-v">${pr.commits_count} commits · ${pr.files.length} files</div></div>
+          </div>
+          <div class="list">
+            ${pr.files.map(f => `<div class="list-row" style="padding:0.45rem 0.65rem;"><code style="font-size:0.78rem;">${esc(f)}</code></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    let currentAgentFilter = 'all';
+    function renderAgents() {
+      const items = currentAgentFilter === 'all'
+        ? state.agents
+        : state.agents.filter(a => a.status === currentAgentFilter);
+
+      $('#agentsGrid').innerHTML = items.map(a => {
+        const tone = a.status === 'ready' ? 'b-ok' : a.status === 'scheduled' ? 'b-info' : 'b-warn';
+        return `
+          <article class="item-card">
+            <div class="item-card-top">
+              <div style="display:flex; gap:0.6rem; align-items:flex-start; min-width:0;">
+                <span class="item-num">${esc(a.id)}</span>
+                <div style="min-width:0;">
+                  <div class="item-title">${esc(a.name)}</div>
+                  <div class="card-meta">${esc(a.phase)}</div>
+                </div>
+              </div>
+              <span class="badge ${tone}">${esc(a.status)}</span>
+            </div>
+            <div class="item-desc">${esc(a.summary)}</div>
+            <div class="card-meta"><strong>Trigger:</strong> ${esc(a.trigger)}</div>
+            <div class="item-meta-row" style="justify-content:space-between;">
+              <code class="mono-sm">${esc(a.file)}</code>
+              <button type="button" style="font-size:0.8rem;" data-open-agent="${esc(a.id)}">Inspect Specs</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openAgentDialog(id) {
+      const a = state.agents.find(x => x.id === id);
+      if (!a) return;
+      const tone = a.status === 'ready' ? 'b-ok' : a.status === 'scheduled' ? 'b-info' : 'b-warn';
+      $('#dialogBadges').innerHTML = `<span class="item-num">Agent ${esc(a.id)}</span><span class="badge ${tone}">${esc(a.status)}</span><span class="badge b-neutral">${esc(a.phase)}</span>`;
+      $('#dialogTitle').textContent = a.name;
+      $('#dialogBody').innerHTML = `
+        <p class="item-desc" style="margin:0; font-size:0.9rem;">${esc(a.summary)}</p>
+        <div>
+          <div class="dialog-section-title">Trigger</div>
+          <div style="font-size:0.86rem;">${esc(a.trigger)}</div>
+        </div>
+        <div>
+          <div class="dialog-section-title">Editable User Settings</div>
+          <div class="kv-grid">
+            ${Object.entries(a.settings).map(([k, v]) => `
+              <div class="kv"><div class="kv-k"><code>${esc(k)}</code></div><div class="kv-v" style="font-size:0.8rem;">${esc(v)}</div></div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="dialog-section-title">Key Operating Rules</div>
+          <ul style="margin:0; padding-inline-start:1.2rem; font-size:0.84rem; display:flex; flex-direction:column; gap:0.25rem;">
+            ${a.rules.map(r => `<li>${esc(r)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="row-wrap" style="padding-top:0.4rem; border-top:1px solid var(--border); justify-content:space-between;">
+          <code class="mono-sm">agents/${esc(a.file)}</code>
+          <a href="https://drive.google.com/file/d/${esc(a.drive_id)}/view" target="_blank" rel="noopener" class="badge b-info" style="padding:0.4rem 0.75rem;">Open on Drive ↗</a>
+        </div>
+      `;
+      $('#detailDialog').showModal();
+    }
+
+    function renderStyles() {
+      $('#stylesGrid').innerHTML = state.styles.map(s => {
+        const tone = s.status === 'new' ? 'b-warn' : s.status === 'empty' ? 'b-neutral' : 'b-ok';
+        const statusLbl = s.status === 'new' ? 'NEW · Uncataloged' : s.status === 'empty' ? 'Empty Folder' : 'Cataloged';
+        return `
+          <article class="item-card">
+            <div class="item-card-top">
+              <div style="min-width:0;">
+                <div class="item-title">${esc(s.name)}</div>
+                <div class="card-meta">${esc(s.sub)}</div>
+              </div>
+              <span class="badge ${tone}">${esc(statusLbl)}</span>
+            </div>
+            <div class="kv-grid">
+              <div class="kv"><div class="kv-k">Refs / Exports</div><div class="kv-v">${s.refCount} refs · ${s.exportCount} exp</div></div>
+              <div class="kv"><div class="kv-k">Lang / WPM</div><div class="kv-v">${esc(s.lang)} · ${esc(s.wpm)}</div></div>
+              <div class="kv"><div class="kv-k">Loudness</div><div class="kv-v" style="font-size:0.78rem;">${esc(s.loudness)}</div></div>
+              <div class="kv"><div class="kv-k">Pacing</div><div class="kv-v" style="font-size:0.78rem;">${esc(s.pacing)}</div></div>
+            </div>
+            <div class="swatch-row">
+              <span class="card-meta">Palette:</span>
+              ${s.palette.map(hex => `<span class="swatch" style="background:${hex}" title="${hex}"></span>`).join('')}
+            </div>
+            <div class="item-desc">${esc(s.notes)}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderGapTable() {
+      $('#gapTableBody').innerHTML = state.gaps.map(g => `
+        <tr>
+          <th>${esc(g.dim)}</th>
+          <td data-label="References">${esc(g.ref)}</td>
+          <td data-label="House Exports">${esc(g.house)}</td>
+          <td data-label="Next Render Target"><strong>${esc(g.target)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    let currentMediaFilter = 'all';
+    function renderMediaTable() {
+      const q = ($('#mediaSearch')?.value || '').trim().toLowerCase();
+      const rows = state.videos.filter(v => {
+        if (currentMediaFilter === 'export' && v.role !== 'export') return false;
+        if (currentMediaFilter === 'cataloged' && v.status !== 'cataloged') return false;
+        if (currentMediaFilter === 'new' && v.status !== 'new') return false;
+        if (!q) return true;
+        return `${v.name} ${v.folder} ${v.style} ${v.specs} ${v.role}`.toLowerCase().includes(q);
+      });
+
+      $('#mediaCountMeta').textContent = `Showing ${rows.length} of ${state.videos.length} videos`;
+      $('#mediaTableBody').innerHTML = rows.length ? rows.map(v => `
+        <tr>
+          <th>
+            ${v.drive_id
+              ? `<a href="https://drive.google.com/file/d/${esc(v.drive_id)}/view" target="_blank" rel="noopener">${esc(v.name)}</a>`
+              : esc(v.name)}
+          </th>
+          <td data-label="Style / Folder"><code style="font-size:0.75rem;">${esc(v.style)}</code><div class="card-meta">${esc(v.folder)}</div></td>
+          <td data-label="Role"><span class="badge ${v.role === 'export' ? 'b-info' : 'b-neutral'}">${esc(v.role)}</span></td>
+          <td data-label="Size / Specs">${fmtBytes(v.size)}<div class="card-meta">${esc(v.specs)}</div></td>
+          <td data-label="Status"><span class="badge ${v.status === 'new' ? 'b-warn' : 'b-ok'}">${v.status === 'new' ? 'New · Pending' : 'Cataloged'}</span></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.25rem;">No videos match your filter.</td></tr>`;
+    }
+
+    let currentIdeaFilter = 'all';
+    let top5Only = false;
+    function renderIdeas() {
+      const q = ($('#ideaSearch')?.value || '').trim().toLowerCase();
+      const rows = state.ideas.filter(i => {
+        if (top5Only && !i.top5) return false;
+        if (currentIdeaFilter !== 'all' && i.style !== currentIdeaFilter) return false;
+        if (!q) return true;
+        return `${i.title} ${i.hook} ${i.note} ${i.styleLabel} ${i.lang}`.toLowerCase().includes(q);
+      });
+
+      $('#ideasGrid').innerHTML = rows.length ? rows.map(i => `
+        <article class="item-card">
+          <div class="item-card-top">
+            <div class="row-wrap">
+              <span class="badge b-info">${esc(i.styleLabel)}</span>
+              ${i.top5 ? `<span class="badge b-ok">★ Top 5</span>` : ''}
+            </div>
+            <span class="mono-sm">${esc(i.dur)} · ${esc(i.lang)}</span>
+          </div>
+          <div class="item-title">${esc(i.title)}</div>
+          <div class="hook-quote">“${esc(i.hook)}”</div>
+          <div class="item-desc">${esc(i.note)}</div>
+          <div class="item-meta-row" style="justify-content:flex-end;">
+            <button type="button" class="btn-primary" style="font-size:0.8rem;" data-use-idea="${esc(i.id)}">Use in Gate →</button>
+          </div>
+        </article>
+      `).join('') : `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No ideas match your search.</div>`;
+    }
+
+    function renderDriveLinks() {
+      $('#driveLinksList').innerHTML = state.drive_folders.map(f => `
+        <div class="list-row" style="padding:0.5rem 0.65rem;">
+          <div class="list-row-main">
+            <div class="list-row-title" style="font-size:0.82rem;">${esc(f.name)}</div>
+            <div class="list-row-sub">${esc(f.note)}</div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/${esc(f.id)}" target="_blank" rel="noopener" style="font-size:0.78rem; font-weight:600; flex:none;">Open ↗</a>
+        </div>
+      `).join('');
+    }
+
+    /* =====================================================================
+       PRE-RENDER GATE BUILDER
+       ===================================================================== */
+    function initGateForm() {
+      const sel = $('#gStory');
+      sel.innerHTML = `<option value="Custom topic">Custom topic (specify below)</option>` +
+        state.ideas.map(i => `<option value="${esc(i.id)}">${esc(i.styleLabel)} — ${esc(i.title)} (${esc(i.dur)})</option>`).join('');
+
+      try {
+        const draft = JSON.parse(localStorage.getItem(GATE_KEY) || 'null');
+        if (draft) {
+          if (draft.story) sel.value = draft.story;
+          if (draft.duration) $('#gDuration').value = draft.duration;
+          if (draft.lang) $('#gLang').value = draft.lang;
+          if (draft.font) $('#gFont').value = draft.font;
+          if (draft.transition) $('#gTransition').value = draft.transition;
+          if (draft.voice) $('#gVoice').value = draft.voice;
+          if (draft.bgm) $('#gBgm').value = draft.bgm;
+          if (draft.delivery) $('#gDelivery').value = draft.delivery;
+          if (draft.custom != null) $('#gCustom').value = draft.custom;
+          if (Array.isArray(draft.anims)) {
+            $$('#gAnimGrid input[type="checkbox"]').forEach(cb => { cb.checked = draft.anims.includes(cb.value); });
+          }
+        } else {
+          sel.value = 'friendly_3';
+        }
+      } catch (e) { sel.value = 'friendly_3'; }
+
+      $('#gateForm').addEventListener('change', saveAndRenderGate);
+      $('#gAnimGrid').addEventListener('change', saveAndRenderGate);
+      $('#gCustom').addEventListener('input', saveAndRenderGate);
+    }
+
+    function getGateValues() {
+      const storyId = $('#gStory').value;
+      const idea = state.ideas.find(i => i.id === storyId);
+      const anims = $$('#gAnimGrid input:checked').map(cb => cb.value);
+      return {
+        story: storyId,
+        storyTitle: idea ? `${idea.styleLabel}: ${idea.title}` : ($('#gCustom').value.trim() || 'Custom story'),
+        styleGroup: idea ? idea.style : 'custom',
+        duration: $('#gDuration').value,
+        lang: $('#gLang').value,
+        font: $('#gFont').value,
+        anims,
+        transition: $('#gTransition').value,
+        voice: $('#gVoice').value,
+        bgm: $('#gBgm').value,
+        delivery: $('#gDelivery').value,
+        custom: $('#gCustom').value.trim()
+      };
+    }
+
+    function buildReplyBrief(v) {
+      return [
+        `Pre-Render Gate Approval — Reel-Creator`,
+        `1. Story Pick:        ${v.storyTitle} (${v.duration})`,
+        `2. Language:          ${v.lang}`,
+        `3. Font Style:        ${v.font}`,
+        `4. Animation Style:   ${v.anims.length ? v.anims.join(' + ') : 'TBD'}`,
+        `5. Transition Styles: ${v.transition}`,
+        `6. Audio & Extras:    ${v.voice} | ${v.bgm} | ${v.delivery}`,
+        v.custom ? `7. Notes:             ${v.custom}` : null
+      ].filter(Boolean).join('\n');
+    }
+
+    function buildGateYaml(v) {
+      const now = new Date().toISOString();
+      return [
+        `gate_status: "APPROVED FOR PRODUCTION"`,
+        `video_title: "${v.storyTitle.replace(/"/g, '\\"')}"`,
+        `story_or_script_pick: "${v.story}"`,
+        `target_duration_seconds: "${v.duration}"`,
+        `reference_style_group: "${v.styleGroup}"`,
+        `language: "${v.lang}"`,
+        `font_style: "${v.font}"`,
+        `animation_styles: [${v.anims.map(x => `"${x}"`).join(', ')}]`,
+        `transition_style: "${v.transition}"`,
+        `voice_cast: "${v.voice}"`,
+        `bgm_sfx: "${v.bgm}"`,
+        `delivery: "${v.delivery}"`,
+        `approved_at_utc: "${now}"`
+      ].join('\n');
+    }
+
+    function saveAndRenderGate() {
+      const v = getGateValues();
+      try { localStorage.setItem(GATE_KEY, JSON.stringify(v)); } catch (e) {}
+      renderGatePreview();
+    }
+
+    function renderGatePreview() {
+      const el = $('#gatePreview');
+      if (!el) return;
+      el.textContent = buildReplyBrief(getGateValues());
+    }
+
+    /* =====================================================================
+       LIVE SELF-UPDATING SYNC ENGINE (Public GitHub REST API + Optional Feed)
+       ===================================================================== */
+    async function syncLive(showToast = false) {
+      const btn = $('#syncBtn');
+      btn.classList.add('spin');
+      syncMeta.source = 'syncing';
+      syncMeta.error = null;
+      renderSyncHeader();
+
+      const headers = { Accept: 'application/vnd.github+json' };
+      const apiBase = `https://api.github.com/repos/${state.repo}`;
+
+      try {
+        const [repoRes, commitsRes, prsRes] = await Promise.all([
+          fetch(apiBase, { headers, cache: 'no-store' }),
+          fetch(`${apiBase}/commits?per_page=8`, { headers, cache: 'no-store' }),
+          fetch(`${apiBase}/pulls?state=all&per_page=5`, { headers, cache: 'no-store' })
+        ]);
+
+        const rem = repoRes.headers.get('x-ratelimit-remaining');
+        if (rem !== null) syncMeta.rateRemaining = Number(rem);
+
+        if (!repoRes.ok) throw new Error(`GitHub HTTP ${repoRes.status}`);
+
+        const repoData = await repoRes.json();
+        const commitsData = commitsRes.ok ? await commitsRes.json() : [];
+        const prsData = prsRes.ok ? await prsRes.json() : [];
+
+        // Merge live commits (keeping PR branch commits visible)
+        const prCommits = state.commits.filter(c => c.branch !== 'main');
+        const mainCommits = (Array.isArray(commitsData) ? commitsData : []).map(c => ({
+          branch: repoData.default_branch || 'main',
+          sha: c.sha.slice(0, 7),
+          message: (c.commit?.message || '').split('\n')[0],
+          date: c.commit?.author?.date || '',
+          author: c.commit?.author?.name || c.author?.login || 'unknown'
+        }));
+        if (mainCommits.length) {
+          state.commits = [...mainCommits, ...prCommits].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 12);
+        }
+
+        // Update PR #1 live state
+        const pr1 = (Array.isArray(prsData) ? prsData : []).find(p => p.number === 1);
+        if (pr1) {
+          state.pr1.state = (pr1.state || 'OPEN').toUpperCase();
+          state.pr1.title = pr1.title || state.pr1.title;
+          state.pr1.updated_at = pr1.updated_at || state.pr1.updated_at;
+        }
+
+        // Try fetching optional manifest if user set customFeedUrl or if repo has video_manifest.json
+        const feedUrl = (settings.customFeedUrl || '').trim();
+        if (feedUrl) {
+          try {
+            const fRes = await fetch(feedUrl, { cache: 'no-store' });
+            if (fRes.ok) {
+              const feed = await fRes.json();
+              if (feed && Array.isArray(feed.videos)) {
+                state.manifest_utc = feed.last_checked_utc || state.manifest_utc;
+                mergeExternalManifest(feed);
+              }
+            }
+          } catch (fe) {
+            syncMeta.error = `Custom feed error: ${fe.message}`;
+          }
+        }
+
+        // Check GitHub tree for newly pushed Export/ or Raw video/ MP4s
+        try {
+          const treeRes = await fetch(`${apiBase}/git/trees/${repoData.default_branch || 'main'}?recursive=1`, { headers, cache: 'no-store' });
+          if (treeRes.ok) {
+            const treeData = await treeRes.json();
+            const mp4s = (treeData.tree || []).filter(t => t.type === 'blob' && t.path.toLowerCase().endsWith('.mp4'));
+            const knownNames = new Set(state.videos.map(v => v.name.toLowerCase()));
+            for (const m of mp4s) {
+              const baseName = m.path.split('/').pop();
+              const isKnown = knownNames.has(baseName.toLowerCase()) ||
+                (baseName.startsWith('AQOW') && state.videos.some(v => v.name.includes('Mughal'))) ||
+                (baseName.startsWith('AQNp') && state.videos.some(v => v.name.includes('Mystery')));
+              if (!isKnown) {
+                state.videos.unshift({
+                  name: baseName,
+                  folder: m.path.includes('/') ? m.path.slice(0, m.path.lastIndexOf('/') + 1) : 'GitHub root',
+                  style: m.path.toLowerCase().includes('export') ? 'export' : 'github_new',
+                  role: m.path.toLowerCase().includes('export') ? 'export' : 'reference',
+                  size: m.size || 0,
+                  specs: 'Synced live from GitHub',
+                  status: 'new',
+                  drive_id: null,
+                  modified: new Date().toISOString()
+                });
+              }
+            }
+          }
+        } catch (te) {}
+
+        syncMeta.source = 'live';
+        syncMeta.lastSynced = new Date().toISOString();
+        persistState();
+        renderAll();
+        if (showToast) toast('Synced live from GitHub!');
+      } catch (err) {
+        syncMeta.source = 'error';
+        syncMeta.error = err.message || 'Network unavailable';
+        renderSyncHeader();
+        if (showToast) toast('Offline — showing saved snapshot');
+      } finally {
+        btn.classList.remove('spin');
+      }
+    }
+
+    function mergeExternalManifest(feed) {
+      const byId = new Map(state.videos.map(v => [v.drive_id || v.name, v]));
+      for (const v of feed.videos) {
+        const key = v.drive_id || v.filename || v.name;
+        if (!key) continue;
+        if (!byId.has(key)) {
+          state.videos.unshift({
+            name: v.filename || v.name || v.id,
+            folder: v.folder || 'Drive feed',
+            style: v.style_group || 'pending',
+            role: v.role || 'reference',
+            size: v.size_bytes || 0,
+            specs: v.inspection_status === 'complete' ? 'Cataloged via feed' : 'Pending probe',
+            status: v.inspection_status === 'complete' ? 'cataloged' : 'new',
+            drive_id: v.drive_id || null,
+            modified: v.modified_utc || ''
+          });
+        }
+      }
+    }
+
+    function resetAutoRefreshTimer() {
+      clearInterval(refreshTimer);
+      if (settings.intervalMs > 0) {
+        refreshTimer = setInterval(() => {
+          if (document.visibilityState === 'visible') syncLive(false);
+        }, settings.intervalMs);
+      }
+    }
+
+    /* =====================================================================
+       TABS, THEME & EVENTS
+       ===================================================================== */
+    function selectTab(tabId) {
+      const tabs = $$('[role="tab"]');
+      const panels = $$('[role="tabpanel"]');
+      let active = document.getElementById(tabId) || tabs[0];
+      tabs.forEach(t => {
+        const isSel = t === active;
+        t.ariaSelected = String(isSel);
+        t.tabIndex = isSel ? 0 : -1;
+      });
+      panels.forEach(p => {
+        const match = p.id === active.dataset.panel;
+        if (match) {
+          p.hidden = false;
+          p.tabIndex = 0;
+        } else {
+          p.hidden = 'until-found';
+          p.removeAttribute('tabindex');
+        }
+      });
+      active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function initTabs() {
+      const tabs = $$('[role="tab"]');
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab.id));
+        tab.addEventListener('keydown', e => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            tabs[next].focus();
+            selectTab(tabs[next].id);
+          }
+        });
+      });
+      $$('[role="tabpanel"]').forEach(panel => {
+        panel.addEventListener('beforematch', () => {
+          const tab = document.querySelector(`[data-panel="${panel.id}"]`);
+          if (tab) selectTab(tab.id);
+        });
+      });
+    }
+
+    function initThemeToggle() {
+      $('#themeBtn').addEventListener('click', () => {
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const current = meta.content === 'dark' ? 'dark' : meta.content === 'light' ? 'light' : (sysDark ? 'dark' : 'light');
+        const target = current === 'dark' ? 'light' : 'dark';
+        const sysCurrent = sysDark ? 'dark' : 'light';
+        if (target === sysCurrent) {
+          meta.content = 'light dark';
+          try { localStorage.removeItem('rc-color-scheme'); } catch (e) {}
+        } else {
+          meta.content = target;
+          try { localStorage.setItem('rc-color-scheme', target); } catch (e) {}
+        }
+      });
+      window.addEventListener('storage', e => {
+        if (e.key === 'rc-color-scheme') {
+          document.querySelector('meta[name="color-scheme"]').content = e.newValue || 'light dark';
+        }
+      });
+    }
+
+    function bindEvents() {
+      // Delegated navigation / dialogs / idea picker
+      document.addEventListener('click', e => {
+        const gotoBtn = e.target.closest('[data-goto-tab]');
+        if (gotoBtn) {
+          selectTab(gotoBtn.dataset.gotoTab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const agentEl = e.target.closest('[data-open-agent], [data-agent-id]');
+        if (agentEl) {
+          openAgentDialog(agentEl.dataset.openAgent || agentEl.dataset.agentId);
+          return;
+        }
+        const ideaBtn = e.target.closest('[data-use-idea]');
+        if (ideaBtn) {
+          const id = ideaBtn.dataset.useIdea;
+          const idea = state.ideas.find(i => i.id === id);
+          if (idea) {
+            $('#gStory').value = id;
+            $('#gLang').value = idea.lang.startsWith('Eng') ? 'English' : 'Hindi';
+            const durMatch = parseInt(idea.dur, 10);
+            if (durMatch <= 30) $('#gDuration').value = '25-30s';
+            else if (durMatch <= 45) $('#gDuration').value = '38-45s';
+            else if (durMatch <= 65) $('#gDuration').value = '55-65s';
+            else $('#gDuration').value = '85-95s';
+            saveAndRenderGate();
+            selectTab('tab-gate');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            toast(`Loaded "${idea.styleLabel}" into Gate Builder`);
+          }
+        }
+      });
+
+      // Keyboard access for SVG flow nodes
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const node = e.target.closest('.flow-node');
+        if (!node) return;
+        e.preventDefault();
+        if (node.dataset.agentId) openAgentDialog(node.dataset.agentId);
+        else if (node.dataset.gotoTab) selectTab(node.dataset.gotoTab);
+      });
+
+      // Filter chip groups
+      function wireChips(groupSel, onPick) {
+        $(groupSel).addEventListener('click', e => {
+          const btn = e.target.closest('.chip');
+          if (!btn) return;
+          $$('.chip', $(groupSel)).forEach(c => c.ariaPressed = String(c === btn));
+          onPick(btn.dataset.filter);
+        });
+      }
+      wireChips('#agentFilters', f => { currentAgentFilter = f; renderAgents(); });
+      wireChips('#mediaFilters', f => { currentMediaFilter = f; renderMediaTable(); });
+      wireChips('#ideaFilters', f => { currentIdeaFilter = f; renderIdeas(); });
+
+      $('#mediaSearch').addEventListener('input', renderMediaTable);
+      $('#ideaSearch').addEventListener('input', renderIdeas);
+      $('#showTop5Btn').addEventListener('click', e => {
+        top5Only = !top5Only;
+        e.currentTarget.ariaPressed = String(top5Only);
+        e.currentTarget.textContent = top5Only ? 'Showing Top 5 ✓' : 'Show Top 5 Only';
+        renderIdeas();
+      });
+
+      // Gate actions
+      $('#copyBriefBtn').addEventListener('click', () => copyText(buildReplyBrief(getGateValues()), 'Copied Gate reply brief!'));
+      $('#copyYamlBtn').addEventListener('click', () => copyText(buildGateYaml(getGateValues()), 'Copied Gate YAML!'));
+      $('#resetGateBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(GATE_KEY); } catch (e) {}
+        initGateForm();
+        renderGatePreview();
+        toast('Gate builder reset');
+      });
+
+      // Sync buttons & settings
+      $('#syncBtn').addEventListener('click', () => syncLive(true));
+      $('#syncNowBtn2').addEventListener('click', () => syncLive(true));
+
+      const intSel = $('#autoRefreshSelect');
+      intSel.value = String(settings.intervalMs);
+      intSel.addEventListener('change', () => {
+        settings.intervalMs = Number(intSel.value);
+        persistSettings();
+        resetAutoRefreshTimer();
+        toast(settings.intervalMs ? `Auto-sync every ${settings.intervalMs / 60000} min` : 'Auto-sync set to manual');
+      });
+
+      const feedInput = $('#customFeedUrl');
+      feedInput.value = settings.customFeedUrl || '';
+      feedInput.addEventListener('change', () => {
+        settings.customFeedUrl = feedInput.value.trim();
+        persistSettings();
+        toast('Saved custom JSON feed URL');
+      });
+
+      // Export / Import snapshot JSON
+      $('#exportSnapBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `reel-creator-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Exported snapshot JSON');
+      });
+
+      $('#importSnapInput').addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed && Array.isArray(parsed.videos) && parsed.agents) {
+            state = parsed;
+          } else if (parsed && Array.isArray(parsed.videos)) {
+            mergeExternalManifest(parsed);
+          } else {
+            throw new Error('Unrecognized JSON shape');
+          }
+          persistState();
+          renderAll();
+          toast('Snapshot imported!');
+        } catch (err) {
+          toast('Invalid JSON file');
+        }
+        e.target.value = '';
+      });
+
+      // Fallback light-dismiss for browsers without dialog closedby="any"
+      const dlg = $('#detailDialog');
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dlg.addEventListener('click', e => {
+          const rect = dlg.getBoundingClientRect();
+          const inDialog = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+          if (!inDialog) dlg.close();
+        });
+      }
+
+      // Auto-sync when phone wakes up / tab regains focus after > 2 min
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          const stale = !syncMeta.lastSynced || (Date.now() - new Date(syncMeta.lastSynced).getTime()) > 120000;
+          if (stale) syncLive(false);
+        }
+      });
+    }
+
+    // Boot
+    loadPersisted();
+    initTabs();
+    initThemeToggle();
+    initGateForm();
+    bindEvents();
+    renderAll();
+    resetAutoRefreshTimer();
+    // Kick off gentle live GitHub sync in background on open
+    setTimeout(() => syncLive(false), 350);
+  </script>
+</body>
+</html>
