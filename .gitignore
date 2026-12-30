@@ -1,0 +1,28 @@
+# Runtime data & local SQLite state
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Exported generated bundles (keep Export/*.mp4 tracked)
+Export/packages/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db

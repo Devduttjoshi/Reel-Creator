@@ -1,0 +1,121 @@
+brand_name: "Reel Creator Stories"
+handle: "@reelcreator"
+niche: "Indian folklore, Panchatantra & timeless moral storytelling reels"
+
+# Free, zero-API content generation backend:
+#   "template"      -> Instant offline smart templates (default, zero setup)
+#   "prompt_bridge" -> Creates copy-ready ai_prompt.md for free Gemini/ChatGPT/Claude web
+#   "ollama"        -> Optional 100% free local LLM via http://localhost:11434
+llm_backend: "template"
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen2.5:7b"
+  timeout_seconds: 120
+
+languages:
+  - "hi"
+  - "hinglish"
+  - "en"
+
+tone: "Warm, cinematic, curious, family-friendly storyteller"
+timezone: "Asia/Kolkata"
+
+# Preferred IST posting windows (day of week lowercase + 24h HH:MM)
+posting_windows:
+  - day: "tuesday"
+    time: "19:30"
+  - day: "thursday"
+    time: "19:30"
+  - day: "saturday"
+    time: "19:30"
+  - day: "sunday"
+    time: "10:30"
+
+platforms:
+  instagram:
+    enabled: true
+    caption_max: 2200
+    max_hashtags: 15
+    max_duration_seconds: 90
+    scheduler_url: "https://business.facebook.com/latest/composer"
+    upload_url: "https://www.instagram.com/"
+  youtube:
+    enabled: true
+    title_max: 100
+    description_max: 5000
+    max_hashtags: 8
+    max_duration_seconds: 180
+    review_made_for_kids: true
+    scheduler_url: "https://studio.youtube.com/"
+    upload_url: "https://studio.youtube.com/"
+  x:
+    enabled: false
+    max_chars: 280
+    scheduler_url: "https://x.com/compose/post"
+    upload_url: "https://x.com/compose/post"
+  linkedin:
+    enabled: false
+    max_chars: 3000
+    scheduler_url: "https://www.linkedin.com/feed/"
+    upload_url: "https://www.linkedin.com/feed/"
+
+# Hashtag pools (rotated automatically to avoid repeating the exact same block)
+hashtag_pools:
+  broad:
+    - "#ReelsIndia"
+    - "#Shorts"
+    - "#Storytelling"
+    - "#MoralStories"
+    - "#ViralReels"
+    - "#HindiReels"
+    - "#ExplorePage"
+    - "#IndianCulture"
+  niche:
+    - "#Panchatantra"
+    - "#PanchatantraStories"
+    - "#IndianFolklore"
+    - "#Kahani"
+    - "#KidsStories"
+    - "#FamilyStories"
+    - "#WisdomTales"
+    - "#BedtimeStories"
+  hindi:
+    - "#हिंदीकहानी"
+    - "#पंचतंत्र"
+    - "#नैतिककहानी"
+    - "#कहानियां"
+    - "#सीख"
+    - "#भारतकीकहानियां"
+  storytelling:
+    - "#ShortStory"
+    - "#AnimationReels"
+    - "#CreativeReels"
+    - "#DailyWisdom"
+    - "#LifeLessons"
+    - "#SmartThinking"
+
+hook_templates:
+  hi:
+    - "क्या ताकत हमेशा अक्ल को हरा सकती है? सुनिए '{title}' की असली कहानी।"
+    - "इस {series} कहानी का अंत आपको सोचने पर मजबूर कर देगा!"
+    - "सिर्फ़ 1 मिनट में सीखिए जीवन का सबसे बड़ा सबक — {title}।"
+  hinglish:
+    - "Taakat badi hoti hai ya dimaag? '{title}' ka ending bilkul miss mat karna!"
+    - "Ye classic {series} kahani aaj bhi 100% relevant hai. End tak dekho!"
+    - "Jab mushkil badi ho, toh smart thinking kaise kaam aati hai? Watch '{title}'."
+  en:
+    - "Can wit really defeat brute strength? The timeless tale of {title}."
+    - "One short {series} story with a lesson you will never forget."
+    - "Wait for the twist at the end of '{title}'!"
+
+cta_templates:
+  hi: "यह कहानी पसंद आई हो तो अपनों के साथ शेयर करें और कमेंट में लिखें — अगली कौन-सी कहानी सुनना चाहेंगे?"
+  hinglish: "Pasand aayi ho toh save & share karo, aur comment mein batao agli {series} kahani kaunsi laayein!"
+  en: "Save this story, share it with someone who loves classics, and comment which tale we should animate next!"
+
+banned_phrases:
+  - "follow for follow"
+  - "like4like"
+  - "sub4sub"
+  - "click link in bio for money"

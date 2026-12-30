@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reel-Creator Publish Studio — ₹0 Local Agent</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb703'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23121417'%3ERC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">RC</div>
+      <div>
+        <h1>Reel-Creator Publish Studio</h1>
+        <p class="subtitle">₹0 Local Agent • No API Keys • IST (Asia/Kolkata)</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Workspace sections">
+      <button type="button" class="nav-btn" data-view="studio" aria-current="page">Studio</button>
+      <button type="button" class="nav-btn" data-view="calendar">Calendar</button>
+      <button type="button" class="nav-btn" data-view="engagement">Engagement</button>
+      <button type="button" class="nav-btn" data-view="analytics">Analytics &amp; Ideas</button>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" id="scanBtn" class="btn btn-secondary">↻ Scan Folders</button>
+      <a class="btn btn-ghost" href="/api/calendar.ics" download="reel_creator_calendar.ics">⬇ .ics</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Status strip -->
+    <section id="statsStrip" class="stats-strip" aria-label="Agent summary"></section>
+
+    <!-- View: Studio -->
+    <section id="view-studio" class="view active">
+      <div class="studio-grid">
+        <aside class="panel reel-list-panel">
+          <div class="panel-head">
+            <h2>Export Reels</h2>
+            <span id="reelCount" class="pill">0</span>
+          </div>
+          <div id="reelList" class="reel-list"></div>
+          <div class="panel-subhead">
+            <h3>Raw Clips</h3>
+          </div>
+          <div id="rawList" class="raw-list"></div>
+        </aside>
+
+        <section class="panel workspace-panel">
+          <div id="emptyStudio" class="empty-state">
+            <h2>Select a reel to manage</h2>
+            <p>Drop finished <code>.mp4</code> videos into <code>Export/</code> and click <strong>Scan Folders</strong>.</p>
+          </div>
+
+          <div id="activeStudio" hidden>
+            <div class="studio-header">
+              <div>
+                <h2 id="activeTitle">—</h2>
+                <p id="activeMeta" class="muted"></p>
+              </div>
+              <div class="header-buttons">
+                <button type="button" id="generateDraftsBtn" class="btn btn-primary">Generate Drafts</button>
+                <button type="button" id="openPromptBridgeBtn" class="btn btn-secondary">Web-AI Prompt Bridge</button>
+              </div>
+            </div>
+
+            <div id="videoIssues" class="issues-bar"></div>
+
+            <div class="media-row">
+              <div class="player-card">
+                <video id="reelPlayer" controls preload="metadata"></video>
+              </div>
+              <div class="cover-card">
+                <div class="cover-preview-wrap">
+                  <img id="coverPreview" alt="Generated vertical reel cover preview" hidden />
+                  <div id="coverPlaceholder" class="cover-placeholder">No cover yet</div>
+                </div>
+                <div class="cover-controls">
+                  <div id="framePicker" class="frame-picker" aria-label="Choose keyframe"></div>
+                  <div class="form-row">
+                    <label>Cover Title
+                      <input type="text" id="coverTitleInput" placeholder="शेर और खरगोश" />
+                    </label>
+                    <label>Subtitle
+                      <input type="text" id="coverSubInput" placeholder="पंचतंत्र की सीख" />
+                    </label>
+                  </div>
+                  <div class="cover-btns">
+                    <button type="button" id="buildCoverBtn" class="btn btn-secondary btn-sm">Rebuild Cover</button>
+                    <a id="downloadCoverBtn" class="btn btn-ghost btn-sm" download="cover.png" hidden>Download PNG</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Platform Draft Tabs -->
+            <div class="tabs-shell">
+              <div id="platformTablist" role="tablist" aria-label="Platform drafts" class="tablist"></div>
+              <div id="draftPanelHost" class="draft-panel-host"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- View: Calendar -->
+    <section id="view-calendar" class="view" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Content Queue &amp; IST Schedule</h2>
+          <div class="header-buttons">
+            <a class="btn btn-primary btn-sm" href="/api/calendar.ics" download="reel_creator_calendar.ics">Export .ics for Phone Reminders</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Title</th>
+                <th>Language</th>
+                <th>Status</th>
+                <th>Scheduled (IST)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="calendarBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Engagement -->
+    <section id="view-engagement" class="view" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>Draft Reply for Comment</h2></div>
+          <form id="commentForm" class="stack-form">
+            <label>Platform
+              <select id="commentPlatform">
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="x">X</option>
+                <option value="linkedin">LinkedIn</option>
+              </select>
+            </label>
+            <label>Author (optional)
+              <input type="text" id="commentAuthor" placeholder="@viewer_name" />
+            </label>
+            <label>Viewer Comment (Hindi, Hinglish, or English)
+              <textarea id="commentText" rows="4" required placeholder="Bahut mast kahani thi! Agli kahani Tenali Rama ki banao."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Classify &amp; Draft Reply</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Reply Inbox</h2></div>
+          <div id="engagementList" class="inbox-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Analytics & Ideas -->
+    <section id="view-analytics" class="view" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>Log Reel Metrics (Manual / Free)</h2></div>
+          <form id="metricsForm" class="stack-form">
+            <div class="form-row">
+              <label>Reel
+                <select id="metricsVideoId"></select>
+              </label>
+              <label>Platform
+                <select id="metricsPlatform">
+                  <option value="instagram">Instagram</option>
+                  <option value="youtube">YouTube</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Views <input type="number" id="mViews" min="0" value="0" /></label>
+              <label>Likes <input type="number" id="mLikes" min="0" value="0" /></label>
+              <label>Comments <input type="number" id="mComments" min="0" value="0" /></label>
+            </div>
+            <div class="form-row">
+              <label>Shares <input type="number" id="mShares" min="0" value="0" /></label>
+              <label>Saves <input type="number" id="mSaves" min="0" value="0" /></label>
+              <label>Avg Watch (s) <input type="number" step="0.1" id="mWatch" min="0" value="0" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Metrics</button>
+          </form>
+          <div id="analyticsSummaryCard" class="insight-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Next Story Ideas Backlog</h2></div>
+          <form id="ideaForm" class="stack-form">
+            <div class="form-row">
+              <label>Story Title
+                <input type="text" id="ideaTitle" required placeholder="चालाक लोमड़ी और कौआ" />
+              </label>
+              <label>Series
+                <input type="text" id="ideaSeries" value="Panchatantra" />
+              </label>
+            </div>
+            <label>Moral / Lesson
+              <input type="text" id="ideaMoral" placeholder="Never fall for empty flattery" />
+            </label>
+            <button type="submit" class="btn btn-secondary">Add to Backlog</button>
+          </form>
+          <div id="ideasList" class="ideas-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal Dialog with closedby="any" light-dismiss + fallback in app.js -->
+  <dialog id="promptBridgeDialog" closedby="any" aria-labelledby="promptBridgeTitle" class="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="promptBridgeTitle">Free Web-AI Prompt Bridge</h2>
+        <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button></form>
+      </div>
+      <p class="muted">Zero API cost: copy this prompt into free Gemini Web, ChatGPT, or Claude Web, then paste the JSON reply below.</p>
+      <div class="modal-section">
+        <div class="row-between">
+          <strong>1. Copy this prompt</strong>
+          <button type="button" id="copyPromptBtn" class="btn btn-secondary btn-sm">Copy Prompt</button>
+        </div>
+        <textarea id="promptOutput" rows="8" readonly></textarea>
+      </div>
+      <div class="modal-section">
+        <strong>2. Paste the AI JSON response here</strong>
+        <textarea id="promptResponseInput" rows="7" placeholder='{"instagram": {"title": "...", ...}}'></textarea>
+      </div>
+      <div class="modal-foot">
+        <form method="dialog"><button type="submit" class="btn btn-ghost">Cancel</button></form>
+        <button type="button" id="importAiBtn" class="btn btn-primary">Import &amp; Save Drafts</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
