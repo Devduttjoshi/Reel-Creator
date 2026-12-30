@@ -30,7 +30,7 @@ Before continuing with a full render of any reel, **always ask the user** to con
 
 ## Recommended Fast Production Pipeline
 
-1. **Inspect reference reels** (`Raw video/` or `Style reference/`):
+1. **Inspect reference reels** (**Google Drive first**: `Reel-Creator` folder ID `1lzCsTPUb3WjL7k_bB7Ui9Nydc60ngzfn` → `Raw Video` folder ID `10uGZwA-XrdrjVXYVk64PGfJR7n873FmB` and `Style descriptions` folder ID `16vT6JIhknTFpIXDClikVcevjlk2M9nHa` via `gdrive readonly ls` / `gdrive readonly download`, plus any local `Raw video/` or `Style reference/`):
    - Probe resolution, fps, duration, and loudness with `ffprobe` / `ffmpeg -af volumedetect`.
    - Extract a 4×3 contact sheet (`tile=4x3`) and short audio sample to match pacing, art direction, and volume.
 2. **Generate consistent visual assets**:
