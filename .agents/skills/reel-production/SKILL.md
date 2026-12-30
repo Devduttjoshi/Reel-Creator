@@ -19,6 +19,15 @@ Use this workflow to build vertical 9:16 reels (especially Hindi storytelling/Pa
 - **Expressive Hindi character voice (`edge-tts`)**: `hi-IN-SwaraNeural` works cleanly for witty/lively characters (note: `hi-IN-MadhurNeural` may disconnect with WS close 1006 on cloud IPs; always keep Piper as fallback).
 - **Fonts & Media**: `ffmpeg`/`ffprobe`, `NotoSansDevanagari-Bold.ttf`, `NotoSansDevanagari-Regular.ttf`, `Lohit-Devanagari.ttf`, Pillow with `raqm` (HarfBuzz shaping), `numpy`, `scipy`.
 
+## Mandatory Pre-Render Gate
+
+Before continuing with a full render of any reel, **always ask the user** to confirm these four preferences (unless already specified for the current video):
+
+1. **Language** (e.g., Hindi, Hinglish, English, or bilingual captions)
+2. **Font style** (e.g., bold modern Devanagari sans, classic storybook serif, playful/rounded display, or custom font)
+3. **Animation style** (e.g., subtle Ken Burns pan/zoom, dynamic comic pop/shake, kinetic word-by-word karaoke captions, parallax/layered motion)
+4. **Transition styles** (e.g., soft cross-dissolve, cinematic zoom cut, directional whip/slide wipe, ink/radial wipe, or hard story cuts)
+
 ## Recommended Fast Production Pipeline
 
 1. **Inspect reference reels** (`Raw video/` or `Style reference/`):
