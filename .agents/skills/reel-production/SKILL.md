@@ -52,6 +52,7 @@ Before continuing with a full render of any reel, **always ask the user** to con
    - Follow the HyperFrames contract: `class="clip"`, `data-start`, `data-duration`, paused GSAP timeline registered on `window.__timelines["<composition-id>"]`, never tween `visibility`/`display` on `.clip`, never `repeat: -1`.
    - Gate with `hyperframes check --json` and inspect `hyperframes snapshot` PNGs before rendering.
    - Render: `hyperframes render --quality draft -o out.mp4` (iterate) → `--quality delivery` (final), then verify decoded frames (title card, mid-scene Devanagari captions, ending moral card) with `ffprobe` and visual frame checks.
+   - **Always save finished reels to Google Drive:** Upload the final MP4 to `Reel-Creator` (`1lzCsTPUb3WjL7k_bB7Ui9Nydc60ngzfn`) via `gdrive mutate upload <out.mp4> --parent 1lzCsTPUb3WjL7k_bB7Ui9Nydc60ngzfn`.
 5. **Other HyperFrames modes**:
    - **Remaking an existing video frame-by-frame**: use `reverse-any-video` (HyperFrames Pro feature; for painted/animated films follow its `references/animated.md`).
    - **New episode in a proven series style**: use `style-sampling` (HyperFrames Pro feature).
