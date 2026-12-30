@@ -56,6 +56,30 @@ Before continuing with a full render of any reel, **always ask the user** to con
    - **Remaking an existing video frame-by-frame**: use `reverse-any-video` (HyperFrames Pro feature; for painted/animated films follow its `references/animated.md`).
    - **New episode in a proven series style**: use `style-sampling` (HyperFrames Pro feature).
    - **Quick single-command cuts/joins/reframes/checks**: use `ffmpeg-skill`.
+   - **Remotion status**: Not required for this repo — HyperFrames handles HTML/CSS/SVG/GSAP rendering faster on CPU, and the `remotion-to-hyperframes` skill is installed if a Remotion source ever needs converting.
+
+## Lip Sync & Character Motion (from `Style reference/DeUXV1cocMr.mp4`)
+
+Reference benchmark (`DeUXV1cocMr.mp4` — Hindi Fox & Goat fable, `720×1280`, `30 fps`, `58.91s`, `-18.8 dB` mean):
+
+- **Pacing & Framing**: Tighter ~60s arc with **~24 hard cuts (~2.4s average shot length)** alternating wide establishing shots, vertical over-the-rim depth shots (looking up/down the well), and expressive close-ups.
+- **Character Acting & Lip Sync Patterns**:
+  - **Syllable-rate jaw cycle**: Mouth alternates open/closed every ~0.2–0.3s in sync with stressed syllables (not held open across sentences).
+  - **Secondary face motion**: Raised/furrowed brows on emotion, natural blinks every ~2–4s (especially on pauses or sad/sly beats), subtle head dip/bob on stressed words.
+  - **Limb & prop gestures**: Raised paw/hand moves rhythmically with dialogue; simultaneous reactions from listening characters in frame.
+  - **Atmospheric motion**: Volumetric god-ray shafts, concentric water ripples, falling droplets, and clean unobstructed character framing.
+
+### How to Produce Lip Sync & Motion Here
+
+1. **Local / free 2D viseme lip sync (`Rhubarb Lip Sync v1.14.0` + HyperFrames)**:
+   - Generate frame-accurate Preston Blair mouth cues (`A–H, X`) from any Hindi/English WAV offline:
+     ```bash
+     rhubarb -r phonetic -f json dialogue.wav -o mouth_cues.json
+     ```
+   - Inside a HyperFrames composition, swap layered mouth SVG/PNG shapes (`A` closed, `B–D` open vowels, `E–F` rounded `O/U`, `G–H` teeth/consonants, `X` rest) on the exact `start`/`end` cue times using a paused GSAP timeline (`tl.set`).
+   - Layer secondary motion in GSAP: subtle head-bob (`rotation`/`y`), periodic blink swaps, brow tilt, parallax background drift, and animated CSS/SVG water ripples/sunbeam shafts/particles.
+2. **Full organic AI character acting (closest match to `DeUXV1cocMr.mp4`)**:
+   - Generate clean text-free start plates per ~2–4s shot, animate character speech/body motion with an image-to-video + lip-sync model (e.g., Gemini Omni, HeyGen, Kling), then cut, grade, mix audio, and add optional captions in HyperFrames (see `reverse-any-video/references/animated.md`).
 
 ## Common Pitfalls Avoided
 
