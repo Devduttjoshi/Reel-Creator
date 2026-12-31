@@ -1216,11 +1216,20 @@
           <div class="grid grid-2" id="fontDemosGrid"></div>
         </div>
 
-        <!-- 2. ANIMATIONS -->
+        <!-- 2. VISUAL / ART STYLES -->
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">2. Animation Style Demos (Live!)</h2>
-            <span class="card-meta">All 6 Pre-Render Gate options running in real time</span>
+            <h2 class="card-title">2. Visual / Art Style Demos (Look Only — Pair With Any Story!)</h2>
+            <span class="card-meta">Decoupled from scripts &amp; motion techniques</span>
+          </div>
+          <div class="grid grid-3" id="visualStyleDemosGrid"></div>
+        </div>
+
+        <!-- 3. ANIMATIONS -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. Motion / Animation Technique Demos (How Things Move)</h2>
+            <span class="card-meta">Combine any of these with any story &amp; visual style</span>
           </div>
           <div class="grid grid-3" id="animDemosGrid">
             <article class="item-card">
@@ -1361,21 +1370,35 @@
             <div>
               <form id="gateForm" class="form-grid" onsubmit="return false;">
                 <div class="field">
-                  <label class="field-lbl" for="gStory">1. Story / Script Pick</label>
+                  <label class="field-lbl" for="gStory">1. Story / Script (Content Only)</label>
                   <select id="gStory" class="field-select"></select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gVisualStyle">2. Visual / Art Style (Look Only)</label>
+                  <select id="gVisualStyle" class="field-select">
+                    <option value="2d_cel_storybook">2D Storybook Cel-Shaded (vibrant nature)</option>
+                    <option value="3d_cgi_stylized">3D Stylized CGI (warm sunlit depth)</option>
+                    <option value="2_5d_dark_lab">2.5D Dark Explainer Lab (moody + cyan glow)</option>
+                    <option value="3d_diorama_bright">3D Bright Diorama (sunlit comedy)</option>
+                    <option value="ornate_folk_court">Ornate Heritage Court (indigo + gold)</option>
+                    <option value="nocturnal_suspense">Nocturnal Lantern Suspense (slate + amber)</option>
+                    <option value="flat_vector_wellness">2D Flat-Vector Wellness (cozy teal)</option>
+                    <option value="dark_editorial_mascot">Dark Editorial Slides + Mascot (black + red)</option>
+                    <option value="white_studio_minimal">Minimal White-Studio Editorial (clean light)</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label class="field-lbl" for="gDuration">Target Duration</label>
                   <select id="gDuration" class="field-select">
                     <option value="25-30s">25–30s (punchy micro-fable)</option>
-                    <option value="38-45s">38–45s (explainer / stickman)</option>
+                    <option value="38-45s">38–45s (explainer)</option>
                     <option value="55-65s" selected>55–65s (tight Shorts arc)</option>
-                    <option value="85-95s">85–95s (Mughal / Mystery Part 1)</option>
+                    <option value="85-95s">85–95s (long-form Part 1)</option>
                     <option value="95-105s">95–105s (full moral tale)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label class="field-lbl" for="gLang">2. Language</label>
+                  <label class="field-lbl" for="gLang">3. Language</label>
                   <select id="gLang" class="field-select">
                     <option value="Hindi">Hindi (Devanagari VO + captions)</option>
                     <option value="Hinglish (Latin)">Hinglish (Latin captions)</option>
@@ -1385,7 +1408,7 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label class="field-lbl" for="gFont">3. Font Style</label>
+                  <label class="field-lbl" for="gFont">4. Font Style</label>
                   <select id="gFont" class="field-select">
                     <option value="Bold modern Devanagari sans (NotoSansDevanagari-Bold)">Bold modern Devanagari sans</option>
                     <option value="Classic storybook serif (Noto Serif Devanagari)">Classic storybook serif</option>
@@ -1429,7 +1452,7 @@
               </form>
 
               <div class="field" style="margin-top:0.9rem;">
-                <label class="field-lbl">4. Animation Styles (select any combination)</label>
+                <label class="field-lbl">6. Motion / Animation Techniques (How Things Move — Independent of Story &amp; Look)</label>
                 <div class="check-grid" id="gAnimGrid">
                   <label class="check-item"><input type="checkbox" value="2D viseme lip sync (Rhubarb A–H, X)" checked /> 2D viseme lip sync (Rhubarb)</label>
                   <label class="check-item"><input type="checkbox" value="Parallax / layered motion" checked /> Parallax / layered motion</label>
@@ -1447,18 +1470,19 @@
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.55rem;align-items:center;">
-              <div class="card-meta" style="font-weight:700;">Live 9:16 Preview</div>
+              <div class="card-meta" style="font-weight:700;">Live Mix-and-Match 9:16 Preview</div>
               <div class="phone-frame" id="livePhone">
                 <div class="phone-bg" id="phoneBg"></div>
                 <div class="phone-top-pill" id="phoneTitlePill">The Storyteller</div>
                 <div class="phone-actor" id="phoneActor"></div>
                 <div class="phone-ui-icons" aria-hidden="true"><span></span><span></span><span></span></div>
                 <div class="phone-caption-wrap">
-                  <div class="phone-caption font-demo-sans" id="phoneCaption">चालाक खरगोश की कहानी</div>
+                  <div class="phone-caption font-demo-sans" id="phoneCaption">चालाक खरगोश ने शेर को हराया!</div>
                 </div>
                 <div class="phone-safezone">240px Reels/Shorts UI Safe Zone</div>
                 <div class="phone-flash" id="phoneFlash">Next Scene</div>
               </div>
+              <div class="card-meta" id="phoneMixLabel" style="text-align:center;max-width:224px;">Story + Look + Motion</div>
               <div class="row-wrap" style="justify-content:center;">
                 <button type="button" class="chip" id="replayTxBtn">Replay Transition ▶</button>
                 <button type="button" class="chip" data-goto-tab="tab-demos">All Demos</button>
@@ -2256,12 +2280,13 @@
     function initGateForm() {
       const sel = $('#gStory');
       sel.innerHTML = `<option value="Custom topic">Custom topic (specify below)</option>` +
-        state.ideas.map(i => `<option value="${esc(i.id)}">${esc(i.styleLabel)} — ${esc(i.title)} (${esc(i.dur)})</option>`).join('');
+        state.ideas.map(i => `<option value="${esc(i.id)}">${esc(i.title)} (${esc(i.dur)})</option>`).join('');
 
       try {
         const draft = JSON.parse(localStorage.getItem(GATE_KEY) || 'null');
         if (draft) {
           if (draft.story) sel.value = draft.story;
+          if (draft.visualStyle && $('#gVisualStyle')) $('#gVisualStyle').value = draft.visualStyle;
           if (draft.duration) $('#gDuration').value = draft.duration;
           if (draft.lang) $('#gLang').value = draft.lang;
           if (draft.font) $('#gFont').value = draft.font;
@@ -2286,11 +2311,15 @@
     function getGateValues() {
       const storyId = $('#gStory').value;
       const idea = state.ideas.find(i => i.id === storyId);
+      const vsEl = $('#gVisualStyle');
+      const vsVal = vsEl ? vsEl.value : '2d_cel_storybook';
+      const vsLabel = vsEl ? (vsEl.options[vsEl.selectedIndex]?.text || vsVal) : vsVal;
       const anims = $$('#gAnimGrid input:checked').map(cb => cb.value);
       return {
         story: storyId,
-        storyTitle: idea ? `${idea.styleLabel}: ${idea.title}` : ($('#gCustom').value.trim() || 'Custom story'),
-        styleGroup: idea ? idea.style : 'custom',
+        storyTitle: idea ? idea.title : ($('#gCustom').value.trim() || 'Custom story'),
+        visualStyle: vsVal,
+        visualStyleLabel: vsLabel,
         duration: $('#gDuration').value,
         lang: $('#gLang').value,
         font: $('#gFont').value,
@@ -2306,13 +2335,14 @@
     function buildReplyBrief(v) {
       return [
         `Pre-Render Gate Approval — Reel-Creator`,
-        `1. Story Pick:        ${v.storyTitle} (${v.duration})`,
-        `2. Language:          ${v.lang}`,
-        `3. Font Style:        ${v.font}`,
-        `4. Animation Style:   ${v.anims.length ? v.anims.join(' + ') : 'TBD'}`,
-        `5. Transition Styles: ${v.transition}`,
-        `6. Audio & Extras:    ${v.voice} | ${v.bgm} | ${v.delivery}`,
-        v.custom ? `7. Notes:             ${v.custom}` : null
+        `1. Story / Script:       ${v.storyTitle} (${v.duration})`,
+        `2. Visual / Art Style:   ${v.visualStyleLabel}`,
+        `3. Language:             ${v.lang}`,
+        `4. Font Style:           ${v.font}`,
+        `5. Transition Style:     ${v.transition}`,
+        `6. Motion Techniques:    ${v.anims.length ? v.anims.join(' + ') : 'TBD'}`,
+        `7. Audio & Delivery:     ${v.voice} | ${v.bgm} | ${v.delivery}`,
+        v.custom ? `8. Notes:                ${v.custom}` : null
       ].filter(Boolean).join('\n');
     }
 
@@ -2322,11 +2352,11 @@
         `gate_status: "APPROVED FOR PRODUCTION"`,
         `video_title: "${v.storyTitle.replace(/"/g, '\\"')}"`,
         `story_or_script_pick: "${v.story}"`,
+        `visual_art_style: "${v.visualStyle}"`,
         `target_duration_seconds: "${v.duration}"`,
-        `reference_style_group: "${v.styleGroup}"`,
         `language: "${v.lang}"`,
         `font_style: "${v.font}"`,
-        `animation_styles: [${v.anims.map(x => `"${x}"`).join(', ')}]`,
+        `motion_techniques: [${v.anims.map(x => `"${x}"`).join(', ')}]`,
         `transition_style: "${v.transition}"`,
         `voice_cast: "${v.voice}"`,
         `bgm_sfx: "${v.bgm}"`,
@@ -2591,7 +2621,7 @@
             saveAndRenderGate();
             selectTab('tab-gate');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            toast(`Loaded "${idea.styleLabel}" into Gate Builder`);
+            toast(`Story loaded — pick any visual & motion style!`);
           }
         }
       });
@@ -2713,6 +2743,18 @@
     /* =====================================================================
        INTERACTIVE DEMOS, PHONE PREVIEW & PLAIN-ENGLISH GLOSSARY
        ===================================================================== */
+    const VISUAL_STYLE_DEMOS = [
+      { id: '2d_cel_storybook', name: '2D Storybook Cel-Shaded', tag: 'Vibrant Ink + Color', bg: 'linear-gradient(160deg,#065f46 0%,#0ea5e9 55%,#f59e0b 100%)', desc: 'Crisp dark ink outlines, saturated emerald/sky worlds, volumetric sunbeams — works for ANY story.' },
+      { id: '3d_cgi_stylized', name: '3D Stylized CGI', tag: 'Warm Sunlit Depth', bg: 'linear-gradient(160deg,#7c2d12 0%,#d97706 50%,#fef08a 100%)', desc: 'Soft Pixar-style fur/fabric lighting, shallow depth-of-field, golden-hour finale.' },
+      { id: '2_5d_dark_lab', name: '2.5D Dark Explainer Lab', tag: 'Moody + Cyan Glow', bg: 'linear-gradient(160deg,#0f172a 0%,#1e3a5f 55%,#06b6d4 100%)', desc: 'Dim perspective-lit rooms, spotlight cones & glowing cyan X-ray cutaways.' },
+      { id: '3d_diorama_bright', name: '3D Bright Diorama', tag: 'Sunlit Comedy', bg: 'linear-gradient(160deg,#0284c7 0%,#f59e0b 65%,#ea580c 100%)', desc: 'Bright daytime 3D miniature sets paired with expressive bold-outlined characters.' },
+      { id: 'ornate_folk_court', name: 'Ornate Heritage Court', tag: 'Indigo + Gold', bg: 'linear-gradient(160deg,#1e3a5f 0%,#7c2d12 58%,#d97706 100%)', desc: 'Decorative arches, lattice patterns & moonlit-to-golden-hour lighting arc.' },
+      { id: 'nocturnal_suspense', name: 'Nocturnal Lantern Suspense', tag: 'Slate + Amber', bg: 'linear-gradient(160deg,#0f172a 0%,#334155 62%,#d97706 100%)', desc: 'Deep cool shadows pierced by one warm glowing lantern pool for chills & twists.' },
+      { id: 'flat_vector_wellness', name: '2D Flat-Vector Wellness', tag: 'Cozy Teal', bg: 'linear-gradient(160deg,#134e4a 0%,#0f766e 60%,#f2ece1 100%)', desc: 'Clean minimalist geometric rooms, habit chips, timers & friendly pastel tones.' },
+      { id: 'dark_editorial_mascot', name: 'Dark Editorial + Mascot', tag: 'Black + Coral Red', bg: 'linear-gradient(160deg,#090b10 0%,#1f2937 65%,#dc2626 100%)', desc: 'High-contrast dark keynote slides, bold stats & a friendly mascot host corner.' },
+      { id: 'white_studio_minimal', name: 'Minimal White-Studio', tag: 'Clean Light', bg: 'linear-gradient(160deg,#f8fafc 0%,#e2e8f0 68%,#dc2626 100%)', desc: 'Airy off-white Apple-keynote canvas with bold black headlines & crisp red accents.' }
+    ];
+
     const FONT_DEMOS = [
       {
         value: 'Bold modern Devanagari sans (NotoSansDevanagari-Bold)',
@@ -2798,23 +2840,29 @@
       const pill = $('#phoneTitlePill');
       const bg = $('#phoneBg');
       const actor = $('#phoneActor');
+      const mixLbl = $('#phoneMixLabel');
       if (!cap || !bg) return;
 
       const idea = state.ideas.find(i => i.id === v.story);
-      pill.textContent = idea ? idea.styleLabel : 'The Storyteller';
+      const vs = VISUAL_STYLE_DEMOS.find(s => s.id === v.visualStyle) || VISUAL_STYLE_DEMOS[0];
+      pill.textContent = idea ? idea.title.slice(0, 26) : 'Custom Story';
 
-      // Caption text matching selected Language
-      const sampleHi = 'चालाक खरगोश ने शेर को हराया!';
-      const sampleHing = 'Chalak khargosh ne sher ko haraya!';
-      const sampleEn = 'The clever rabbit outsmarted the lion!';
-      if (v.lang === 'English') cap.textContent = sampleEn;
-      else if (v.lang === 'Hinglish (Latin)') cap.textContent = sampleHing;
-      else if (v.lang === 'Bilingual captions') cap.innerHTML = `${sampleHi}<div style="font-size:0.62rem;color:#fde68a;margin-top:2px;">${sampleEn}</div>`;
-      else cap.textContent = sampleHi;
+      // Apply independent Visual / Art Style palette
+      bg.style.background = vs.bg;
+      const isLight = v.visualStyle === 'white_studio_minimal';
+      pill.style.background = isLight ? 'rgba(15,23,42,0.82)' : 'rgba(0,0,0,0.6)';
+
+      // Caption text matching selected Language (from selected Story hook or clean sample!)
+      const hookHi = (idea && !idea.lang.startsWith('Eng')) ? idea.hook.slice(0, 48) + (idea.hook.length > 48 ? '…' : '') : 'चालाक खरगोश ने शेर को हराया!';
+      const hookEn = (idea && idea.lang.startsWith('Eng')) ? idea.hook.slice(0, 52) + (idea.hook.length > 52 ? '…' : '') : 'The clever rabbit outsmarted the lion!';
+      if (v.lang === 'English') cap.textContent = hookEn;
+      else if (v.lang === 'Hinglish (Latin)') cap.textContent = 'Chalak khargosh ne sher ko haraya!';
+      else if (v.lang === 'Bilingual captions') cap.innerHTML = `${esc(hookHi)}<div style="font-size:0.62rem;color:#fde68a;margin-top:2px;">${esc(hookEn)}</div>`;
+      else cap.textContent = hookHi;
 
       cap.className = `phone-caption ${fontClassFor(v.font)}`;
 
-      // Background animation preview
+      // Background motion technique preview (independent of visual look!)
       bg.classList.remove('anim-kb', 'anim-shake');
       if (v.anims.some(a => a.includes('Ken Burns'))) bg.classList.add('anim-kb');
       if (v.anims.some(a => a.includes('comic pop'))) bg.classList.add('anim-shake');
@@ -2823,9 +2871,13 @@
       const useStick = v.anims.some(a => a.includes('Stickman'));
       const useLip = v.anims.some(a => a.includes('lip sync'));
       if (useStick) {
-        actor.innerHTML = `<svg width="90" height="106" viewBox="0 0 140 140"><line x1="60" y1="98" x2="52" y2="132" stroke="#e2e8f0" stroke-width="5"/><line x1="80" y1="98" x2="88" y2="132" stroke="#e2e8f0" stroke-width="5"/><line x1="46" y1="84" x2="28" y2="108" stroke="#e2e8f0" stroke-width="5"/><line class="rig-arm-wave" x1="94" y1="84" x2="118" y2="54" stroke="#f59e0b" stroke-width="5"/><rect x="48" y="64" width="44" height="42" rx="18" fill="#0e7490" stroke="#fff" stroke-width="2.5"/><g class="rig-head-bob"><circle cx="70" cy="44" r="22" fill="#f3e8d8" stroke="#1e293b" stroke-width="3"/><circle cx="62" cy="42" r="2.8" fill="#1e293b"/><circle cx="78" cy="42" r="2.8" fill="#1e293b"/><path d="M62 52 Q70 59 78 52" fill="none" stroke="#1e293b" stroke-width="2.5"/></g></svg>`;
+        actor.innerHTML = `<svg width="90" height="106" viewBox="0 0 140 140"><line x1="60" y1="98" x2="52" y2="132" stroke="${isLight ? '#1e293b' : '#e2e8f0'}" stroke-width="5"/><line x1="80" y1="98" x2="88" y2="132" stroke="${isLight ? '#1e293b' : '#e2e8f0'}" stroke-width="5"/><line x1="46" y1="84" x2="28" y2="108" stroke="${isLight ? '#1e293b' : '#e2e8f0'}" stroke-width="5"/><line class="rig-arm-wave" x1="94" y1="84" x2="118" y2="54" stroke="#f59e0b" stroke-width="5"/><rect x="48" y="64" width="44" height="42" rx="18" fill="#0e7490" stroke="${isLight ? '#0f172a' : '#fff'}" stroke-width="2.5"/><g class="rig-head-bob"><circle cx="70" cy="44" r="22" fill="#f3e8d8" stroke="#1e293b" stroke-width="3"/><circle cx="62" cy="42" r="2.8" fill="#1e293b"/><circle cx="78" cy="42" r="2.8" fill="#1e293b"/><path d="M62 52 Q70 59 78 52" fill="none" stroke="#1e293b" stroke-width="2.5"/></g></svg>`;
       } else {
         actor.innerHTML = `<svg width="88" height="88" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#e9b893" stroke="#1f1b18" stroke-width="3.5"/><circle cx="44" cy="48" r="5" fill="#1f1b18"/><circle cx="76" cy="48" r="5" fill="#1f1b18"/>${useLip ? '<ellipse cx="60" cy="79" rx="13" ry="8" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/>' : '<path d="M46 78 Q60 85 74 78" fill="none" stroke="#1f1b18" stroke-width="3.5" stroke-linecap="round"/>'}</svg>`;
+      }
+
+      if (mixLbl) {
+        mixLbl.textContent = `Look: ${vs.name} · ${v.anims.length} motion fx`;
       }
     }
 
@@ -2873,6 +2925,23 @@
     }
 
     function initDemosAndGlossary() {
+      // 0. Independent Visual / Art Style Demos
+      const vsGrid = $('#visualStyleDemosGrid');
+      if (vsGrid) {
+        vsGrid.innerHTML = VISUAL_STYLE_DEMOS.map(s => `
+          <article class="item-card">
+            <div class="demo-stage" style="height:108px; background:${s.bg};">
+              <span class="demo-badge">${esc(s.tag)}</span>
+              <span style="font-weight:800;font-size:0.9rem;color:${s.id === 'white_studio_minimal' ? '#0f172a' : '#fff'};text-shadow:${s.id === 'white_studio_minimal' ? 'none' : '0 2px 10px rgba(0,0,0,.65)'};padding:0 0.6rem;text-align:center;">${esc(s.name)}</span>
+            </div>
+            <div class="item-desc">${esc(s.desc)}</div>
+            <div class="item-meta-row" style="justify-content:flex-end;">
+              <button type="button" class="chip" data-pick-vstyle="${esc(s.id)}">Select Look in Gate</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
       // 1. Font Demos
       $('#fontDemosGrid').innerHTML = FONT_DEMOS.map(f => `
         <article class="item-card">
@@ -2942,6 +3011,14 @@
       // 6. Wire "Select in Gate" demo buttons & Replay Transition button
       $('#replayTxBtn')?.addEventListener('click', replayPhoneTransition);
       document.addEventListener('click', e => {
+        const pv = e.target.closest('[data-pick-vstyle]');
+        if (pv && $('#gVisualStyle')) {
+          $('#gVisualStyle').value = pv.dataset.pickVstyle;
+          saveAndRenderGate();
+          selectTab('tab-gate');
+          toast('Visual look loaded — story & motion kept independent!');
+          return;
+        }
         const pf = e.target.closest('[data-pick-font]');
         if (pf) {
           $('#gFont').value = pf.dataset.pickFont;
