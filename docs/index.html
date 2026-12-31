@@ -18,6 +18,9 @@
   <meta name="theme-color" content="#10131a" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d97706'/%3E%3Cpath d='M25 18l22 14-22 14V18z' fill='%23fff8eb'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" />
   <title>Reel-Creator · Live Studio Dashboard</title>
   <style>
     :root {
@@ -724,6 +727,141 @@
       padding-top: 0.5rem;
     }
 
+    /* Live Demos & Playground */
+    .font-demo-sans { font-family: "Noto Sans Devanagari", system-ui, sans-serif; font-weight: 800; }
+    .font-demo-serif { font-family: "Noto Serif Devanagari", Georgia, "Times New Roman", serif; font-weight: 700; }
+    .font-demo-round { font-family: "Baloo 2", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif; font-weight: 800; }
+    .font-demo-custom { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: 0.02em; }
+
+    .font-sample {
+      background: linear-gradient(160deg, #1b2234, #0f131d);
+      color: #f9fafb;
+      border-radius: 10px;
+      padding: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-height: 112px;
+      justify-content: center;
+    }
+    .font-sample .fs-hi { font-size: 1.25rem; line-height: 1.35; color: #fde68a; }
+    .font-sample .fs-en { font-size: 0.9rem; line-height: 1.3; color: #f3f4f6; }
+
+    .demo-stage {
+      position: relative;
+      height: 156px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #132238 0%, #1d3557 58%, #0f172a 100%);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+    }
+    .demo-stage.warm { background: linear-gradient(180deg, #2b1d14 0%, #5c3a21 60%, #1e130c 100%); }
+    .demo-stage.teal { background: linear-gradient(180deg, #0f3d3e 0%, #1b6b68 65%, #0c2627 100%); }
+    .demo-badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(0,0,0,0.62);
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+      z-index: 4;
+    }
+
+    /* Parallax layers */
+    .plx-sky { position: absolute; inset: 0; background: radial-gradient(circle at 75% 22%, rgba(253,224,71,0.5), transparent 46%), linear-gradient(180deg, #1e3a5f, #3b82a6 68%, #064e3b 100%); }
+    .plx-beam { position: absolute; top: -20px; left: 30%; width: 70px; height: 220px; background: linear-gradient(180deg, rgba(254,240,138,0.42), transparent); transform: rotate(22deg); animation: beamDrift 4.5s ease-in-out infinite alternate; }
+    .plx-mid { position: absolute; bottom: 26px; left: -12%; width: 124%; height: 64px; background: radial-gradient(ellipse at 25% 100%, #047857 42%, transparent 43%), radial-gradient(ellipse at 65% 100%, #065f46 48%, transparent 49%), radial-gradient(ellipse at 92% 100%, #047857 38%, transparent 39%); animation: plxMid 4s ease-in-out infinite alternate; }
+    .plx-fg { position: absolute; bottom: 0; left: -14%; width: 128%; height: 34px; background: repeating-linear-gradient(90deg, #022c22 0 18px, #064e3b 18px 34px); animation: plxFg 4s ease-in-out infinite alternate; }
+    @keyframes beamDrift { from { opacity: 0.4; transform: translateX(-18px) rotate(18deg); } to { opacity: 0.85; transform: translateX(22px) rotate(26deg); } }
+    @keyframes plxMid { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+    @keyframes plxFg { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+
+    /* Ken Burns */
+    .kb-scene { position: absolute; inset: -12%; background: radial-gradient(circle at 68% 30%, #fbbf24 0 14%, transparent 15%), radial-gradient(ellipse at 30% 85%, #451a03 0 38%, transparent 39%), radial-gradient(ellipse at 78% 88%, #78350f 0 42%, transparent 43%), linear-gradient(180deg, #92400e 0%, #f59e0b 52%, #1c1917 100%); animation: kenBurns 7s ease-in-out infinite alternate; }
+    @keyframes kenBurns { from { transform: scale(1) translate(-2%, 2%); } to { transform: scale(1.26) translate(4%, -4%); } }
+
+    /* Comic pop/shake */
+    .comic-card { background: #f59e0b; color: #18181b; font-weight: 900; font-size: 1.15rem; padding: 0.45rem 0.9rem; border-radius: 10px; border: 3px solid #18181b; box-shadow: 4px 4px 0 #18181b; animation: comicPop 1.8s ease-in-out infinite; }
+    @keyframes comicPop { 0%, 60%, 100% { transform: scale(1) rotate(0deg); } 12% { transform: scale(1.22) rotate(-5deg); } 18% { transform: scale(1.18) rotate(5deg); } 24% { transform: scale(1.22) rotate(-4deg); } 34% { transform: scale(0.95) rotate(0deg); } }
+
+    /* Karaoke demo */
+    .karaoke-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding: 0.45rem 0.7rem; background: rgba(0,0,0,0.68); border: 1.5px solid #f59e0b; border-radius: 10px; font-size: 1.02rem; font-weight: 800; color: #e5e7eb; max-width: 92%; }
+    .karaoke-line span { padding: 0.08rem 0.25rem; border-radius: 5px; transition: all 0.14s ease; }
+    .karaoke-line span.active { background: #f59e0b; color: #111827; transform: scale(1.1); }
+
+    /* Stickman SVG rig animation */
+    .rig-arm-wave { transform-origin: 96px 86px; animation: armWave 1.4s ease-in-out infinite alternate; }
+    .rig-head-bob { transform-origin: 70px 58px; animation: headBob 1.4s ease-in-out infinite alternate; }
+    .rig-eye-blink { transform-origin: 70px 44px; animation: eyeBlink 3.4s infinite; }
+    @keyframes armWave { from { transform: rotate(-18deg); } to { transform: rotate(28deg); } }
+    @keyframes headBob { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+    /* Transition A -> B stages */
+    .tx-stage { position: relative; height: 124px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); background: #0f172a; }
+    .tx-a, .tx-b { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.03em; color: #fff; }
+    .tx-a { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .tx-b { background: linear-gradient(135deg, #c2410c, #b45309); }
+    .tx-b.play-hard { animation: txHard 2.4s steps(1, end) infinite; }
+    .tx-b.play-dissolve { animation: txDissolve 2.6s ease-in-out infinite; }
+    .tx-b.play-zoom { animation: txZoom 2.6s cubic-bezier(.22,1,.36,1) infinite; }
+    .tx-a.play-zoom-a { animation: txZoomA 2.6s cubic-bezier(.22,1,.36,1) infinite; }
+    .tx-b.play-whip { animation: txWhip 2.6s cubic-bezier(.16,1,.3,1) infinite; }
+    .tx-b.play-ink { animation: txInk 2.8s cubic-bezier(.25,.8,.25,1) infinite; }
+    @keyframes txHard { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @keyframes txDissolve { 0%, 28% { opacity: 0; } 60%, 88% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes txZoom { 0%, 30% { opacity: 0; transform: scale(0.55); } 58%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+    @keyframes txZoomA { 0%, 28% { transform: scale(1); } 58%, 100% { transform: scale(1.38); } }
+    @keyframes txWhip { 0%, 26% { transform: translateX(100%); } 46%, 86% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    @keyframes txInk { 0%, 24% { clip-path: circle(0% at 50% 50%); } 56%, 86% { clip-path: circle(90% at 50% 50%); } 100% { clip-path: circle(0% at 50% 50%); } }
+
+    /* Live 9:16 Phone Preview inside Gate Builder */
+    .gate-layout { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+    @media (min-width: 900px) { .gate-layout { grid-template-columns: 1fr 248px; } }
+    .phone-frame {
+      width: 224px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 6px solid light-dark(#1f2937, #374151);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(180deg, #1d3557 0%, #0f172a 100%);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-bg { position: absolute; inset: -10%; background: radial-gradient(circle at 70% 24%, rgba(251,191,36,0.45), transparent 36%), linear-gradient(180deg, #0c4a6e 0%, #115e59 55%, #0f172a 100%); transition: background 0.3s ease; }
+    .phone-bg.anim-kb { animation: kenBurns 8s ease-in-out infinite alternate; }
+    .phone-bg.anim-shake { animation: comicPop 2.4s ease-in-out infinite; }
+    .phone-top-pill { position: relative; z-index: 3; margin: 12px auto 0; background: rgba(0,0,0,0.6); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); border-radius: 999px; font-size: 0.68rem; font-weight: 700; padding: 0.16rem 0.6rem; max-width: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phone-actor { position: relative; z-index: 2; display: grid; place-items: center; margin: auto 0; }
+    .phone-caption-wrap { position: relative; z-index: 3; padding: 0 10px; margin-bottom: 52px; text-align: center; }
+    .phone-caption { display: inline-block; background: rgba(0,0,0,0.72); border: 1.5px solid #f59e0b; border-radius: 8px; padding: 0.32rem 0.5rem; font-size: 0.78rem; line-height: 1.3; color: #fff; max-width: 100%; }
+    .phone-safezone { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; border-top: 1.5px dashed rgba(251,113,133,0.9); background: repeating-linear-gradient(45deg, rgba(225,29,72,0.18) 0 6px, transparent 6px 12px); z-index: 4; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; color: #fecdd3; pointer-events: none; }
+    .phone-ui-icons { position: absolute; right: 6px; bottom: 58px; display: flex; flex-direction: column; gap: 6px; z-index: 3; opacity: 0.75; }
+    .phone-ui-icons span { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
+    .phone-flash { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #b45309; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; opacity: 0; }
+
+    .glossary-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .glossary-term { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .glossary-term code { font-size: 0.84rem; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); padding: 0.12rem 0.45rem; border-radius: 6px; }
+
     @media (max-width: 480px) {
       .sync-label-text { display: none; }
       .sync-pill { padding: 0.3rem; min-inline-size: 28px; min-block-size: 28px; justify-content: center; }
@@ -769,6 +907,7 @@
         <button type="button" class="tab-btn" role="tab" id="tab-agents" aria-selected="false" data-panel="panel-agents">Agents (8)</button>
         <button type="button" class="tab-btn" role="tab" id="tab-styles" aria-selected="false" data-panel="panel-styles">Styles &amp; Media</button>
         <button type="button" class="tab-btn" role="tab" id="tab-ideas" aria-selected="false" data-panel="panel-ideas">Ideas (18)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-demos" aria-selected="false" data-panel="panel-demos">Demos &amp; Guide</button>
         <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">Gate &amp; Sync</button>
       </div>
     </div>
@@ -1057,6 +1196,157 @@
       </div>
     </section>
 
+    <!-- TAB: DEMOS & GUIDE -->
+    <section id="panel-demos" role="tabpanel" aria-labelledby="tab-demos" hidden="until-found">
+      <div class="panel-inner">
+        <div class="banner ok">
+          <div class="banner-text">
+            <div class="banner-title">Interactive Demos &amp; Plain-English Guide</div>
+            <div class="banner-desc">See exactly how every font, animation, transition, and technical variable looks and works before approving a render. Tap <strong>“Select in Gate”</strong> on any demo to load it straight into your brief!</div>
+          </div>
+          <a href="../catalogue/index.html" class="badge b-info" style="padding:0.45rem 0.8rem;">Open Style &amp; Asset Gallery ↗</a>
+        </div>
+
+        <!-- 1. FONTS -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. Font Style Demos (Hindi + English)</h2>
+            <span class="card-meta">Bundled locally via @font-face in HyperFrames</span>
+          </div>
+          <div class="grid grid-2" id="fontDemosGrid"></div>
+        </div>
+
+        <!-- 2. ANIMATIONS -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. Animation Style Demos (Live!)</h2>
+            <span class="card-meta">All 6 Pre-Render Gate options running in real time</span>
+          </div>
+          <div class="grid grid-3" id="animDemosGrid">
+            <article class="item-card">
+              <div class="demo-stage warm">
+                <span class="demo-badge" id="visemeBadge">Cue: A (closed)</span>
+                <svg width="112" height="112" viewBox="0 0 120 120" aria-label="Rhubarb lip sync demo">
+                  <circle cx="60" cy="60" r="46" fill="#e9b893" stroke="#1f1b18" stroke-width="3.5"/>
+                  <circle cx="44" cy="48" r="5" fill="#1f1b18"/>
+                  <circle cx="76" cy="48" r="5" fill="#1f1b18"/>
+                  <path d="M35 37 Q44 33 53 38" fill="none" stroke="#1f1b18" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M67 38 Q76 33 85 37" fill="none" stroke="#1f1b18" stroke-width="3" stroke-linecap="round"/>
+                  <g id="demoMouth"></g>
+                </svg>
+              </div>
+              <div class="item-title">2D Viseme Lip Sync (Rhubarb)</div>
+              <div class="item-desc">Automatically reads Hindi/English voice audio and swaps mouth shapes (<code>A–H, X</code>) on every syllable so characters actually talk.</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="2D viseme lip sync (Rhubarb A–H, X)">Select in Gate</button>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="demo-stage">
+                <span class="demo-badge">3 Depth Layers</span>
+                <div class="plx-sky"></div>
+                <div class="plx-beam"></div>
+                <div class="plx-mid"></div>
+                <div class="plx-fg"></div>
+                <span style="position:relative;z-index:3;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);font-size:0.9rem;">Background · Mid · Foreground</span>
+              </div>
+              <div class="item-title">Parallax / Layered Motion</div>
+              <div class="item-desc">Splits a still illustration into layers moving at different speeds with drifting sunbeams &amp; mist — instant 2.5D depth.</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="Parallax / layered motion">Select in Gate</button>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="demo-stage teal">
+                <span class="demo-badge">Whisper Word Sync</span>
+                <div class="karaoke-line" id="karaokeDemo">
+                  <span>चालाक</span><span>खरगोश</span><span>ने</span><span>शेर</span><span>को</span><span>हराया!</span>
+                </div>
+              </div>
+              <div class="item-title">Kinetic Karaoke Captions</div>
+              <div class="item-desc">Each spoken word lights up in amber the exact millisecond it is spoken (powered by <code>faster-whisper</code> timestamps).</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="Kinetic word-by-word karaoke captions">Select in Gate</button>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="demo-stage warm">
+                <span class="demo-badge">Bounce + Shake</span>
+                <div class="comic-card">BAM! अरे!</div>
+              </div>
+              <div class="item-title">Dynamic Comic Pop / Shake</div>
+              <div class="item-desc">High-energy zoom bounce &amp; micro-shake for punchlines, surprise twists, and slapstick moments.</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="Dynamic comic pop / shake">Select in Gate</button>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="demo-stage">
+                <span class="demo-badge">Slow Push-In</span>
+                <div class="kb-scene"></div>
+                <span style="position:relative;z-index:2;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);font-size:0.86rem;">Gentle pan + zoom</span>
+              </div>
+              <div class="item-title">Subtle Ken Burns Pan / Zoom</div>
+              <div class="item-desc">Smooth, calm camera glide across painted storybook scenes — great for Panchatantra narration and thoughtful beats.</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="Subtle Ken Burns pan/zoom">Select in Gate</button>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="demo-stage">
+                <span class="demo-badge">Jointed SVG Rig</span>
+                <svg width="140" height="140" viewBox="0 0 140 140" aria-label="Stickman vector rig demo">
+                  <line x1="60" y1="98" x2="52" y2="132" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="80" y1="98" x2="88" y2="132" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="46" y1="84" x2="28" y2="108" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+                  <line class="rig-arm-wave" x1="94" y1="84" x2="118" y2="54" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="48" y="64" width="44" height="42" rx="18" fill="#0e7490" stroke="#f8fafc" stroke-width="2.5"/>
+                  <g class="rig-head-bob">
+                    <circle cx="70" cy="44" r="22" fill="#f3e8d8" stroke="#1e293b" stroke-width="3"/>
+                    <g class="rig-eye-blink">
+                      <circle cx="62" cy="42" r="2.8" fill="#1e293b"/>
+                      <circle cx="78" cy="42" r="2.8" fill="#1e293b"/>
+                    </g>
+                    <path d="M62 52 Q70 59 78 52" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="item-title">Stickman / 2D Vector Rig</div>
+              <div class="item-desc">Clean code-drawn SVG limbs and head that wave, walk, blink, and gesture crisply at any resolution with tiny file size.</div>
+              <div class="item-meta-row" style="justify-content:flex-end;">
+                <button type="button" class="chip" data-pick-anim="Stickman / 2D vector rig">Select in Gate</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3. TRANSITIONS -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. Transition Style Demos (Scene A → Scene B)</h2>
+            <span class="card-meta">How one shot switches to the next</span>
+          </div>
+          <div class="grid grid-3" id="txDemosGrid"></div>
+        </div>
+
+        <!-- 4. PLAIN-ENGLISH VARIABLE GLOSSARY -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">4. Plain-English Variable &amp; Metric Glossary</h2>
+            <div class="search-wrap" style="max-width:240px;">
+              <input type="search" id="glossarySearch" class="search-input" placeholder="Search LUFS, WPM, CRF…" aria-label="Search glossary terms" />
+            </div>
+          </div>
+          <div class="grid grid-2" id="glossaryGrid"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 5: GATE & SYNC -->
     <section id="panel-gate" role="tabpanel" aria-labelledby="tab-gate" hidden="until-found">
       <div class="panel-inner">
@@ -1067,90 +1357,113 @@
           </div>
           <p class="item-desc" style="margin:0 0 0.9rem;">Configure your next reel right on your phone, then copy the formatted approval message or YAML snippet to paste into Antigravity. Drafts save automatically on this device.</p>
 
-          <form id="gateForm" class="form-grid" onsubmit="return false;">
-            <div class="field">
-              <label class="field-lbl" for="gStory">1. Story / Script Pick</label>
-              <select id="gStory" class="field-select"></select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gDuration">Target Duration</label>
-              <select id="gDuration" class="field-select">
-                <option value="25-30s">25–30s (punchy micro-fable)</option>
-                <option value="38-45s">38–45s (explainer / stickman)</option>
-                <option value="55-65s" selected>55–65s (tight Shorts arc)</option>
-                <option value="85-95s">85–95s (Mughal / Mystery Part 1)</option>
-                <option value="95-105s">95–105s (full moral tale)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gLang">2. Language</label>
-              <select id="gLang" class="field-select">
-                <option value="Hindi">Hindi (Devanagari VO + captions)</option>
-                <option value="Hinglish (Latin)">Hinglish (Latin captions)</option>
-                <option value="Hinglish (Devanagari)">Hinglish (Devanagari captions)</option>
-                <option value="English">English</option>
-                <option value="Bilingual captions">Bilingual (Hindi VO + Hindi &amp; English captions)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gFont">3. Font Style</label>
-              <select id="gFont" class="field-select">
-                <option value="Bold modern Devanagari sans (NotoSansDevanagari-Bold)">Bold modern Devanagari sans</option>
-                <option value="Classic storybook serif (Noto Serif Devanagari)">Classic storybook serif</option>
-                <option value="Playful rounded display">Playful rounded display</option>
-                <option value="Custom font (assets/fonts/)">Custom font</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gTransition">5. Transition Style</label>
-              <select id="gTransition" class="field-select">
-                <option value="Hard story cuts (~2.5-4s)">Hard story cuts (~2.5–4s)</option>
-                <option value="Soft cross-dissolve">Soft cross-dissolve</option>
-                <option value="Cinematic zoom cut">Cinematic zoom cut</option>
-                <option value="Directional whip / slide wipe">Directional whip / slide wipe</option>
-                <option value="Ink / radial wipe">Ink / radial wipe</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gVoice">Voice Cast Mode</label>
-              <select id="gVoice" class="field-select">
-                <option value="Multi-character cast (Piper + edge-tts SwaraNeural fallback)">Multi-character cast</option>
-                <option value="Narrator-only (hi_IN-pratham-medium)">Narrator-only (pratham)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gBgm">BGM &amp; SFX</label>
-              <select id="gBgm" class="field-select">
-                <option value="Soft Raga-inspired drone/melody + SFX (sidechain ducked)">Raga melody + SFX (ducked)</option>
-                <option value="Fast rhythmic percussion / tension bed">Percussion / tension bed</option>
-                <option value="Minimal / SFX-only">Minimal / SFX-only</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-lbl" for="gDelivery">Delivery &amp; PR #1</label>
-              <select id="gDelivery" class="field-select">
-                <option value="Drive upload only · Keep PR #1 open">Drive upload only · Keep PR #1 open</option>
-                <option value="Drive + GitHub Export/ · Keep PR #1 open">Drive + GitHub Export/ · Keep PR #1 open</option>
-                <option value="Drive + GitHub Export/ · Approve PR #1 merge">Drive + GitHub Export/ · Approve PR #1 merge</option>
-              </select>
-            </div>
-          </form>
+          <div class="gate-layout">
+            <div>
+              <form id="gateForm" class="form-grid" onsubmit="return false;">
+                <div class="field">
+                  <label class="field-lbl" for="gStory">1. Story / Script Pick</label>
+                  <select id="gStory" class="field-select"></select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gDuration">Target Duration</label>
+                  <select id="gDuration" class="field-select">
+                    <option value="25-30s">25–30s (punchy micro-fable)</option>
+                    <option value="38-45s">38–45s (explainer / stickman)</option>
+                    <option value="55-65s" selected>55–65s (tight Shorts arc)</option>
+                    <option value="85-95s">85–95s (Mughal / Mystery Part 1)</option>
+                    <option value="95-105s">95–105s (full moral tale)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gLang">2. Language</label>
+                  <select id="gLang" class="field-select">
+                    <option value="Hindi">Hindi (Devanagari VO + captions)</option>
+                    <option value="Hinglish (Latin)">Hinglish (Latin captions)</option>
+                    <option value="Hinglish (Devanagari)">Hinglish (Devanagari captions)</option>
+                    <option value="English">English</option>
+                    <option value="Bilingual captions">Bilingual (Hindi VO + Hindi &amp; English captions)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gFont">3. Font Style</label>
+                  <select id="gFont" class="field-select">
+                    <option value="Bold modern Devanagari sans (NotoSansDevanagari-Bold)">Bold modern Devanagari sans</option>
+                    <option value="Classic storybook serif (Noto Serif Devanagari)">Classic storybook serif</option>
+                    <option value="Playful rounded display">Playful rounded display</option>
+                    <option value="Custom font (assets/fonts/)">Custom font</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gTransition">5. Transition Style</label>
+                  <select id="gTransition" class="field-select">
+                    <option value="Hard story cuts (~2.5-4s)">Hard story cuts (~2.5–4s)</option>
+                    <option value="Soft cross-dissolve">Soft cross-dissolve</option>
+                    <option value="Cinematic zoom cut">Cinematic zoom cut</option>
+                    <option value="Directional whip / slide wipe">Directional whip / slide wipe</option>
+                    <option value="Ink / radial wipe">Ink / radial wipe</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gVoice">Voice Cast Mode</label>
+                  <select id="gVoice" class="field-select">
+                    <option value="Multi-character cast (Piper + edge-tts SwaraNeural fallback)">Multi-character cast</option>
+                    <option value="Narrator-only (hi_IN-pratham-medium)">Narrator-only (pratham)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gBgm">BGM &amp; SFX</label>
+                  <select id="gBgm" class="field-select">
+                    <option value="Soft Raga-inspired drone/melody + SFX (sidechain ducked)">Raga melody + SFX (ducked)</option>
+                    <option value="Fast rhythmic percussion / tension bed">Percussion / tension bed</option>
+                    <option value="Minimal / SFX-only">Minimal / SFX-only</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-lbl" for="gDelivery">Delivery &amp; PR #1</label>
+                  <select id="gDelivery" class="field-select">
+                    <option value="Drive upload only · Keep PR #1 open">Drive upload only · Keep PR #1 open</option>
+                    <option value="Drive + GitHub Export/ · Keep PR #1 open">Drive + GitHub Export/ · Keep PR #1 open</option>
+                    <option value="Drive + GitHub Export/ · Approve PR #1 merge">Drive + GitHub Export/ · Approve PR #1 merge</option>
+                  </select>
+                </div>
+              </form>
 
-          <div class="field" style="margin-top:0.9rem;">
-            <label class="field-lbl">4. Animation Styles (select any combination)</label>
-            <div class="check-grid" id="gAnimGrid">
-              <label class="check-item"><input type="checkbox" value="2D viseme lip sync (Rhubarb A–H, X)" checked /> 2D viseme lip sync (Rhubarb)</label>
-              <label class="check-item"><input type="checkbox" value="Parallax / layered motion" checked /> Parallax / layered motion</label>
-              <label class="check-item"><input type="checkbox" value="Kinetic word-by-word karaoke captions" checked /> Kinetic karaoke captions</label>
-              <label class="check-item"><input type="checkbox" value="Dynamic comic pop / shake" /> Dynamic comic pop / shake</label>
-              <label class="check-item"><input type="checkbox" value="Subtle Ken Burns pan/zoom" /> Subtle Ken Burns pan/zoom</label>
-              <label class="check-item"><input type="checkbox" value="Stickman / 2D vector rig" /> Stickman / 2D vector rig</label>
-            </div>
-          </div>
+              <div class="field" style="margin-top:0.9rem;">
+                <label class="field-lbl">4. Animation Styles (select any combination)</label>
+                <div class="check-grid" id="gAnimGrid">
+                  <label class="check-item"><input type="checkbox" value="2D viseme lip sync (Rhubarb A–H, X)" checked /> 2D viseme lip sync (Rhubarb)</label>
+                  <label class="check-item"><input type="checkbox" value="Parallax / layered motion" checked /> Parallax / layered motion</label>
+                  <label class="check-item"><input type="checkbox" value="Kinetic word-by-word karaoke captions" checked /> Kinetic karaoke captions</label>
+                  <label class="check-item"><input type="checkbox" value="Dynamic comic pop / shake" /> Dynamic comic pop / shake</label>
+                  <label class="check-item"><input type="checkbox" value="Subtle Ken Burns pan/zoom" /> Subtle Ken Burns pan/zoom</label>
+                  <label class="check-item"><input type="checkbox" value="Stickman / 2D vector rig" /> Stickman / 2D vector rig</label>
+                </div>
+              </div>
 
-          <div class="field" style="margin-top:0.9rem;">
-            <label class="field-lbl" for="gCustom">Custom Title / Extra Notes (optional)</label>
-            <input id="gCustom" class="field-input" type="text" placeholder="e.g., Push captions >=240px safe zone, target 4-6 Mbps" />
+              <div class="field" style="margin-top:0.9rem;">
+                <label class="field-lbl" for="gCustom">Custom Title / Extra Notes (optional)</label>
+                <input id="gCustom" class="field-input" type="text" placeholder="e.g., Push captions >=240px safe zone, target 4-6 Mbps" />
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.55rem;align-items:center;">
+              <div class="card-meta" style="font-weight:700;">Live 9:16 Preview</div>
+              <div class="phone-frame" id="livePhone">
+                <div class="phone-bg" id="phoneBg"></div>
+                <div class="phone-top-pill" id="phoneTitlePill">The Storyteller</div>
+                <div class="phone-actor" id="phoneActor"></div>
+                <div class="phone-ui-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="phone-caption-wrap">
+                  <div class="phone-caption font-demo-sans" id="phoneCaption">चालाक खरगोश की कहानी</div>
+                </div>
+                <div class="phone-safezone">240px Reels/Shorts UI Safe Zone</div>
+                <div class="phone-flash" id="phoneFlash">Next Scene</div>
+              </div>
+              <div class="row-wrap" style="justify-content:center;">
+                <button type="button" class="chip" id="replayTxBtn">Replay Transition ▶</button>
+                <button type="button" class="chip" data-goto-tab="tab-demos">All Demos</button>
+              </div>
+            </div>
           </div>
 
           <div class="row-wrap" style="margin-top:0.9rem;">
@@ -2031,7 +2344,9 @@
     function renderGatePreview() {
       const el = $('#gatePreview');
       if (!el) return;
-      el.textContent = buildReplyBrief(getGateValues());
+      const v = getGateValues();
+      el.textContent = buildReplyBrief(v);
+      if (typeof updateLivePhonePreview === 'function') updateLivePhonePreview(v);
     }
 
     /* =====================================================================
@@ -2395,11 +2710,276 @@
       });
     }
 
+    /* =====================================================================
+       INTERACTIVE DEMOS, PHONE PREVIEW & PLAIN-ENGLISH GLOSSARY
+       ===================================================================== */
+    const FONT_DEMOS = [
+      {
+        value: 'Bold modern Devanagari sans (NotoSansDevanagari-Bold)',
+        cls: 'font-demo-sans',
+        name: 'Bold Modern Devanagari Sans',
+        file: 'NotoSansDevanagari-Bold.ttf',
+        hi: 'चालाक खरगोश ने शेर को हराया!',
+        en: 'Fast, crisp & ultra-readable on phone screens.',
+        best: 'Best for: Fast Reels, Health explainers, Stickman hooks & karaoke captions.'
+      },
+      {
+        value: 'Classic storybook serif (Noto Serif Devanagari)',
+        cls: 'font-demo-serif',
+        name: 'Classic Storybook Serif',
+        file: 'NotoSerifDevanagari-Bold.ttf',
+        hi: 'एक घने जंगल में रहता था बुद्धिमान लोमड़ी।',
+        en: 'Warm, timeless folklore & heritage feel.',
+        best: 'Best for: Panchatantra fables, Akbar-Birbal & Mughal folk dramas.'
+      },
+      {
+        value: 'Playful rounded display',
+        cls: 'font-demo-round',
+        name: 'Playful Rounded Display',
+        file: 'Baloo 2 ExtraBold (rounded)',
+        hi: 'अरे वाह! ये टोपी मेरी है!',
+        en: 'Bouncy, friendly kids & comedy energy!',
+        best: 'Best for: Funny animal reels, mascot hosts & lighthearted twists.'
+      },
+      {
+        value: 'Custom font (assets/fonts/)',
+        cls: 'font-demo-custom',
+        name: 'Custom Font Slot',
+        file: 'assets/fonts/<your-font>.ttf',
+        hi: 'आपका अपना कस्टम फ़ॉन्ट यहाँ',
+        en: 'Drop any .ttf/.woff2 file under assets/fonts/.',
+        best: 'Best for: Special horror/mystery titles or branded series.'
+      }
+    ];
+
+    const TX_DEMOS = [
+      { value: 'Hard story cuts (~2.5-4s)', name: 'Hard Story Cuts', cls: 'play-hard', zoomA: false, desc: 'Instant snap from Scene A to Scene B every ~2.5–4s. Keeps retention high like DeUXV1cocMr & Milo comedy reels.' },
+      { value: 'Soft cross-dissolve', name: 'Soft Cross-Dissolve', cls: 'play-dissolve', zoomA: false, desc: 'Gentle fade blending Scene A into B. Ideal for calm bedtime morals or dreamy flashbacks.' },
+      { value: 'Cinematic zoom cut', name: 'Cinematic Zoom Cut', cls: 'play-zoom', zoomA: true, desc: 'Scene A pushes forward while Scene B scales in smoothly — creates forward momentum.' },
+      { value: 'Directional whip / slide wipe', name: 'Directional Whip / Slide', cls: 'play-whip', zoomA: false, desc: 'Fast horizontal swipe from right to left. Punchy for fast facts & listicles.' },
+      { value: 'Ink / radial wipe', name: 'Ink / Radial Wipe', cls: 'play-ink', zoomA: false, desc: 'Circular storybook reveal expanding from center. Great for chapter changes & Mughal tales.' }
+    ];
+
+    const GLOSSARY = [
+      { term: 'LUFS', cat: 'Audio', badge: 'Target: -14.0', def: 'Average perceived volume of the whole video (like how loud it feels on your phone). -14.0 LUFS is the YouTube Shorts / Reels sweet spot. Sher (-16.0) sounded slightly quiet; Health #07 (-12.9) was slightly loud.' },
+      { term: 'dBTP / dBFS', cat: 'Audio', badge: 'Target: -1.5 max', def: 'True Peak — the loudest single split-second spike. Going above 0.0 dB (+0.4 on DeUXV1cocMr!) causes harsh crackling distortion ("clipping"). Keeping it at -1.5 dBTP keeps audio crisp.' },
+      { term: 'LRA (LU)', cat: 'Audio', badge: 'Target: 5–10 LU', def: 'Loudness Range — difference between quiet whispers and loud moments. 2.0 LU (Topiwala) feels flat/robotic; 10.9 LU (Mystery horror) feels dramatic and suspenseful!' },
+      { term: 'WPM', cat: 'Pacing', badge: '85–222 WPM', def: 'Words Per Minute spoken by the narrator. Calm moral fables sit ~80–135 WPM; fast English explainers like Stickman run ~180–222 WPM.' },
+      { term: 'Hard Cuts (0.30)', cat: 'Editing', badge: '2.5–4.5s avg', def: 'How many instant camera/scene jumps FFmpeg detects (0.30 = 30% visual change threshold). Higher cuts = punchier modern Reel pacing (e.g., Milo has 35 cuts in 47s!).' },
+      { term: 'Bitrate & CRF', cat: 'Video', badge: '4–6 Mbps', def: 'Data used per second of video. Too high wastes storage & slow phone uploads (Topiwala hit 17.4 Mbps / 113 MB!). H.264 CRF 22–24 hits sharp 1080p at ~30–40 MB.' },
+      { term: 'Safe Zone (>=240px)', cat: 'Layout', badge: 'Bottom Margin', def: 'The bottom strip of a 1080×1920 Reel covered by Instagram/YouTube caption text, audio ticker, and Like/Share buttons. Keeping captions ≥240px up avoids getting hidden!' },
+      { term: 'yuv420p', cat: 'Video', badge: 'Universal', def: 'Standard color format every iPhone, Android, WhatsApp, and Reels uploader plays smoothly without black-screen errors.' },
+      { term: 'Rhubarb A–H, X', cat: 'Animation', badge: '8 Mouth Shapes', def: 'Automatic lip-sync cue letters: A=closed, B–D=open vowels, E–F=round O/U, G–H=teeth/F/L consonants, X=relaxed rest.' },
+      { term: 'Pre-Render Gate', cat: 'Workflow', badge: 'Safety Stop', def: 'Mandatory checklist pausing Agents 04, 05 & 06 until you approve Story, Language, Font, Animation & Transition — preventing wasted renders.' },
+      { term: 'HyperFrames', cat: 'Engine', badge: 'v0.10.82', def: 'Our HTML/CSS/SVG/GSAP-to-MP4 renderer. Uses headless Chrome to render smooth 1080×1920 Hindi reels ~10× faster than FFmpeg zoompan.' },
+      { term: 'faster-whisper', cat: 'AI Timing', badge: 'small · int8', def: 'Offline speech-to-text model that reads Hindi/English narration and spits out millisecond timestamps for every word (powers karaoke captions).' }
+    ];
+
+    const VISEMES = [
+      { code: 'A', label: 'A (closed / M, B, P)', svg: '<line x1="42" y1="78" x2="78" y2="78" stroke="#1f1b18" stroke-width="4" stroke-linecap="round"/>' },
+      { code: 'B', label: 'B (small open)', svg: '<ellipse cx="60" cy="79" rx="14" ry="5" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/>' },
+      { code: 'C', label: 'C (open / E, I)', svg: '<path d="M40 74 Q60 72 80 74 Q76 89 60 89 Q44 89 40 74 Z" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/><rect x="46" y="74" width="28" height="4" fill="#ffffff"/>' },
+      { code: 'D', label: 'D (wide / A, AA)', svg: '<ellipse cx="60" cy="82" rx="17" ry="13" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/><ellipse cx="60" cy="89" rx="11" ry="5" fill="#f87171"/>' },
+      { code: 'E', label: 'E (round / O)', svg: '<ellipse cx="60" cy="81" rx="10" ry="9" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/>' },
+      { code: 'F', label: 'F (tight / U, OO)', svg: '<circle cx="60" cy="81" r="6.5" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/>' },
+      { code: 'G', label: 'G (teeth / F, V)', svg: '<path d="M44 76 H76 Q74 86 60 86 Q46 86 44 76 Z" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/><rect x="48" y="76" width="24" height="5" fill="#fff"/>' },
+      { code: 'X', label: 'X (rest / pause)', svg: '<path d="M46 79 Q60 83 74 79" fill="none" stroke="#1f1b18" stroke-width="3.5" stroke-linecap="round"/>' }
+    ];
+
+    function fontClassFor(val = '') {
+      if (val.includes('serif') || val.includes('Serif')) return 'font-demo-serif';
+      if (val.includes('rounded') || val.includes('Playful')) return 'font-demo-round';
+      if (val.includes('Custom')) return 'font-demo-custom';
+      return 'font-demo-sans';
+    }
+
+    function updateLivePhonePreview(v) {
+      const cap = $('#phoneCaption');
+      const pill = $('#phoneTitlePill');
+      const bg = $('#phoneBg');
+      const actor = $('#phoneActor');
+      if (!cap || !bg) return;
+
+      const idea = state.ideas.find(i => i.id === v.story);
+      pill.textContent = idea ? idea.styleLabel : 'The Storyteller';
+
+      // Caption text matching selected Language
+      const sampleHi = 'चालाक खरगोश ने शेर को हराया!';
+      const sampleHing = 'Chalak khargosh ne sher ko haraya!';
+      const sampleEn = 'The clever rabbit outsmarted the lion!';
+      if (v.lang === 'English') cap.textContent = sampleEn;
+      else if (v.lang === 'Hinglish (Latin)') cap.textContent = sampleHing;
+      else if (v.lang === 'Bilingual captions') cap.innerHTML = `${sampleHi}<div style="font-size:0.62rem;color:#fde68a;margin-top:2px;">${sampleEn}</div>`;
+      else cap.textContent = sampleHi;
+
+      cap.className = `phone-caption ${fontClassFor(v.font)}`;
+
+      // Background animation preview
+      bg.classList.remove('anim-kb', 'anim-shake');
+      if (v.anims.some(a => a.includes('Ken Burns'))) bg.classList.add('anim-kb');
+      if (v.anims.some(a => a.includes('comic pop'))) bg.classList.add('anim-shake');
+
+      // Actor preview inside mini phone
+      const useStick = v.anims.some(a => a.includes('Stickman'));
+      const useLip = v.anims.some(a => a.includes('lip sync'));
+      if (useStick) {
+        actor.innerHTML = `<svg width="90" height="106" viewBox="0 0 140 140"><line x1="60" y1="98" x2="52" y2="132" stroke="#e2e8f0" stroke-width="5"/><line x1="80" y1="98" x2="88" y2="132" stroke="#e2e8f0" stroke-width="5"/><line x1="46" y1="84" x2="28" y2="108" stroke="#e2e8f0" stroke-width="5"/><line class="rig-arm-wave" x1="94" y1="84" x2="118" y2="54" stroke="#f59e0b" stroke-width="5"/><rect x="48" y="64" width="44" height="42" rx="18" fill="#0e7490" stroke="#fff" stroke-width="2.5"/><g class="rig-head-bob"><circle cx="70" cy="44" r="22" fill="#f3e8d8" stroke="#1e293b" stroke-width="3"/><circle cx="62" cy="42" r="2.8" fill="#1e293b"/><circle cx="78" cy="42" r="2.8" fill="#1e293b"/><path d="M62 52 Q70 59 78 52" fill="none" stroke="#1e293b" stroke-width="2.5"/></g></svg>`;
+      } else {
+        actor.innerHTML = `<svg width="88" height="88" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#e9b893" stroke="#1f1b18" stroke-width="3.5"/><circle cx="44" cy="48" r="5" fill="#1f1b18"/><circle cx="76" cy="48" r="5" fill="#1f1b18"/>${useLip ? '<ellipse cx="60" cy="79" rx="13" ry="8" fill="#7f1d1d" stroke="#1f1b18" stroke-width="3"/>' : '<path d="M46 78 Q60 85 74 78" fill="none" stroke="#1f1b18" stroke-width="3.5" stroke-linecap="round"/>'}</svg>`;
+      }
+    }
+
+    function replayPhoneTransition() {
+      const flash = $('#phoneFlash');
+      if (!flash) return;
+      const tx = $('#gTransition').value;
+      flash.style.transition = 'none';
+      flash.style.opacity = '1';
+      flash.style.transform = 'none';
+      flash.style.clipPath = 'none';
+      flash.textContent = tx.split(' (')[0];
+      void flash.offsetWidth;
+
+      if (tx.includes('Hard')) {
+        setTimeout(() => { flash.style.opacity = '0'; }, 380);
+      } else if (tx.includes('dissolve')) {
+        flash.style.transition = 'opacity 0.9s ease';
+        requestAnimationFrame(() => { flash.style.opacity = '0'; });
+      } else if (tx.includes('zoom')) {
+        flash.style.transition = 'transform 0.75s cubic-bezier(.22,1,.36,1), opacity 0.75s ease';
+        requestAnimationFrame(() => { flash.style.transform = 'scale(1.45)'; flash.style.opacity = '0'; });
+      } else if (tx.includes('whip')) {
+        flash.style.transition = 'transform 0.55s cubic-bezier(.16,1,.3,1), opacity 0.55s ease';
+        requestAnimationFrame(() => { flash.style.transform = 'translateX(-100%)'; flash.style.opacity = '0.2'; });
+      } else {
+        flash.style.clipPath = 'circle(95% at 50% 50%)';
+        flash.style.transition = 'clip-path 0.85s ease, opacity 0.85s ease';
+        requestAnimationFrame(() => { flash.style.clipPath = 'circle(0% at 50% 50%)'; flash.style.opacity = '0'; });
+      }
+    }
+
+    function renderGlossary() {
+      const q = ($('#glossarySearch')?.value || '').trim().toLowerCase();
+      const rows = GLOSSARY.filter(g => !q || `${g.term} ${g.cat} ${g.badge} ${g.def}`.toLowerCase().includes(q));
+      $('#glossaryGrid').innerHTML = rows.map(g => `
+        <article class="glossary-card">
+          <div class="glossary-term">
+            <code>${esc(g.term)}</code>
+            <span class="badge b-info">${esc(g.badge)}</span>
+          </div>
+          <div class="item-desc" style="color:var(--text);font-size:0.84rem;">${esc(g.def)}</div>
+        </article>
+      `).join('');
+    }
+
+    function initDemosAndGlossary() {
+      // 1. Font Demos
+      $('#fontDemosGrid').innerHTML = FONT_DEMOS.map(f => `
+        <article class="item-card">
+          <div class="item-card-top">
+            <div>
+              <div class="item-title">${esc(f.name)}</div>
+              <div class="mono-sm">${esc(f.file)}</div>
+            </div>
+          </div>
+          <div class="font-sample ${f.cls}">
+            <div class="fs-hi">${esc(f.hi)}</div>
+            <div class="fs-en">${esc(f.en)}</div>
+          </div>
+          <div class="item-desc">${esc(f.best)}</div>
+          <div class="item-meta-row" style="justify-content:flex-end;">
+            <button type="button" class="chip" data-pick-font="${esc(f.value)}">Select in Gate</button>
+          </div>
+        </article>
+      `).join('');
+
+      // 2. Transition Demos
+      $('#txDemosGrid').innerHTML = TX_DEMOS.map(t => `
+        <article class="item-card">
+          <div class="tx-stage">
+            <div class="tx-a ${t.zoomA ? 'play-zoom-a' : ''}">Scene A</div>
+            <div class="tx-b ${t.cls}">Scene B</div>
+          </div>
+          <div class="item-title">${esc(t.name)}</div>
+          <div class="item-desc">${esc(t.desc)}</div>
+          <div class="item-meta-row" style="justify-content:flex-end;">
+            <button type="button" class="chip" data-pick-tx="${esc(t.value)}">Select in Gate</button>
+          </div>
+        </article>
+      `).join('');
+
+      // 3. Glossary
+      renderGlossary();
+      $('#glossarySearch').addEventListener('input', renderGlossary);
+
+      // 4. Live Rhubarb Lip Sync cycler
+      let vIdx = 0;
+      const mouthEl = $('#demoMouth');
+      const vBadge = $('#visemeBadge');
+      if (mouthEl && vBadge) {
+        const tickViseme = () => {
+          const item = VISEMES[vIdx % VISEMES.length];
+          mouthEl.innerHTML = item.svg;
+          vBadge.textContent = `Cue: ${item.label}`;
+          vIdx++;
+        };
+        tickViseme();
+        setInterval(tickViseme, 360);
+      }
+
+      // 5. Live Karaoke word highlighter
+      const kWords = $$('#karaokeDemo span');
+      let kIdx = 0;
+      if (kWords.length) {
+        const tickKaraoke = () => {
+          kWords.forEach((el, i) => el.classList.toggle('active', i === (kIdx % kWords.length)));
+          kIdx++;
+        };
+        tickKaraoke();
+        setInterval(tickKaraoke, 420);
+      }
+
+      // 6. Wire "Select in Gate" demo buttons & Replay Transition button
+      $('#replayTxBtn')?.addEventListener('click', replayPhoneTransition);
+      document.addEventListener('click', e => {
+        const pf = e.target.closest('[data-pick-font]');
+        if (pf) {
+          $('#gFont').value = pf.dataset.pickFont;
+          saveAndRenderGate();
+          selectTab('tab-gate');
+          toast('Font loaded into Gate Builder!');
+          return;
+        }
+        const pt = e.target.closest('[data-pick-tx]');
+        if (pt) {
+          $('#gTransition').value = pt.dataset.pickTx;
+          saveAndRenderGate();
+          selectTab('tab-gate');
+          setTimeout(replayPhoneTransition, 250);
+          toast('Transition loaded into Gate Builder!');
+          return;
+        }
+        const pa = e.target.closest('[data-pick-anim]');
+        if (pa) {
+          const targetVal = pa.dataset.pickAnim;
+          const cb = $$(`#gAnimGrid input[type="checkbox"]`).find(c => c.value === targetVal);
+          if (cb) cb.checked = true;
+          saveAndRenderGate();
+          selectTab('tab-gate');
+          toast('Animation added to Gate Builder!');
+        }
+      });
+
+      // Refresh phone preview on initial boot
+      updateLivePhonePreview(getGateValues());
+    }
+
     // Boot
     loadPersisted();
     initTabs();
     initThemeToggle();
     initGateForm();
+    initDemosAndGlossary();
     bindEvents();
     renderAll();
     resetAutoRefreshTimer();
