@@ -43,12 +43,12 @@ Apply this ruleset whenever scripting, storyboarding, editing, reviewing, genera
    - **End on the payoff or loop it back.** Cut right after the final insight—or phrase the closing line so it flows smoothly into the opening sentence.
    - **Keep your CTA light.** If you ask viewers to do something, tie it to the content (e.g., "Save this before your next edit") rather than stacking follow, like, share, and comment requests.
 
-## Shared Video & Animation Skills (`.agents/skills/` — 41 skills)
-- **Omni Animate Studio (MIT, 13 skills):** `kinetic-story-director` (Canvas2D engine, `rig2d.js`, `maps.js`, `props.js`, `animal-story` template), `character-acting-2d`, `multi-style-motion-gfx`, `elevenlabs-sound-director` (also supports `--input-audio`, `--fallback-tts`, `aistudio`, `pockettts`), `visual-motion-critic`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `oversized-cursor`, `captions-overlay`, `brief2mp4`, `algorithmic-art`, `frontend-design`.
-- **Official Remotion (14 skills):** `remotion-*` (React programmatic video rendering, captions, maps, studio, multimedia).
-- **Faceless Shorts (MIT, 5 skills):** `make-short`, `make-ai-short`, `make-vox`, `vidtsx-2d-generator`, `suggest-sfx`.
-- **Motion Canvas & Spline (4 skills):** `motion-canvas` + `motion-canvas-agent` + `animation-basics` (Apache-2.0, `VideoZero/skills`; pair with MIT **Revideo** if you need headless CLI MP4 export), `spline` (official `splinetool/spline-skills`, MIT; hosted MCP at `https://mcp.spline.design/mcp` — note Free plan allows 20 calls/day with watermarked web exports, no video/GLTF export; Pro is $25/seat/mo annual).
-- **Launch / Film / 3D / UI (5 skills):** `brag` (music MP3s trimmed from `assets/music/` to keep repo lean), `lemo-opuscar` (launcher for 66 code-film styles), `blender-mcp` (companion skill for `ahujasid/mcp-for-blender`; live MCP requires a local desktop Blender GUI), `emil-design-eng`, `apple-design`.
+## Shared Video & Animation Skills (`.agents/skills/` — 15 streamlined core skills, 1.51 MB)
+- **Omni Animate Studio core (MIT, 9 skills):** `kinetic-story-director` (local Canvas2D engine, `rig2d.js`, `maps.js`, `props.js`, `animal-story` template), `character-acting-2d`, `multi-style-motion-gfx`, `elevenlabs-sound-director` (also supports `--input-audio`, `--fallback-tts`, `aistudio`, `pockettts`), `visual-motion-critic`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `captions-overlay`.
+- **Remotion consolidated router (1 skill, replaces 14 duplicated folders):** `remotion-best-practices` (covers create, markup, captions, maps, render, studio, multimedia, interactivity).
+- **Creative / 3D / Code-Film (5 skills):** `vidtsx-2d-generator` (self-contained 2D Remotion TSX rules), `animation-basics` (12 principles of animation), `algorithmic-art` (generative Canvas/p5.js art), `lemo-opuscar` (launcher for 66 code-film styles), `blender-mcp` (companion guide for `ahujasid/mcp-for-blender`; live MCP requires a local desktop Blender GUI).
+
+*(Plus 17 built-in skills: `shot-director`, `still-to-film`, `rea-video`, `watch`, `ffmpeg-skill`, and 13 `threejs-*` skills.)*
 
 ## Alternative Free Browser Animation Engines (if Three.js isn't enough)
 - **3D:** `Babylon.js` (Apache-2.0, full WebGL/WebGPU engine), `PlayCanvas` (MIT engine + browser visual editor + SuperSplat), `Theatre.js` (visual keyframe timeline on top of Three.js/DOM).
