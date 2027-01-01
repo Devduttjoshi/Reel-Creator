@@ -54,12 +54,16 @@ Apply this ruleset whenever scripting, storyboarding, editing, reviewing, genera
 - **3D:** `Babylon.js` (Apache-2.0, full WebGL/WebGPU engine), `PlayCanvas` (MIT engine + browser visual editor + SuperSplat), `Theatre.js` (visual keyframe timeline on top of Three.js/DOM).
 - **2D / Programmatic Video:** `Motion Canvas` / `Revideo` (MIT, headless `renderVideo()`), `HyperFrames` (Apache-2.0, HTML/CSS/GSAP → MP4). *(Avoid Rive/Spline free tiers for clean MP4 exports — Rive adds a splash screen and requires paid plans for MP4; Spline requires Pro for video/GLTF export.)*
 
-## Layered Frame Supervision (Before Final Render)
-To let the user supervise every layer, asset, and movement before rendering:
-1. Generate a layered `frame_spec.json` (see `examples/sher_aur_khargosh_frame_spec.json`) with every visual asset on its own layer (`zIndex`, `props`, `beatTexts`) and every movement as explicit keyframes (`t`, `x`, `y`, `scale`, `rotation`, `opacity`, `easing`).
-2. Validate it against schema & Reel Generation Rules: `python3 scripts/frame_supervisor.py --check <spec.json>`.
-3. Open it in **`docs/supervisor.html`** (`python3 scripts/frame_supervisor.py --serve` or GitHub Pages) so the user can scrub frame-by-frame, drag layers, alter keyframes/presets, pin frame notes, and approve beats.
-4. Diff user edits back into the pipeline with `python3 scripts/frame_supervisor.py --diff orig.json supervised.json` (or the UI's **Copy Agent Changes** button).
+## Layered Frame Supervision (On-Demand Only — Save Tokens)
+Do **not** generate or rebuild HTML pages (like `supervisor.html`) for every render. Only build/open an HTML supervisor page when the user **explicitly asks to edit or visually supervise** a reel:
+1. Default render path: emit/edit `frame_spec.json` directly and render via CLI (`scripts/frame_supervisor.py --check` / render script) — zero HTML generation.
+2. When the user explicitly asks to edit/supervise visually: open the existing **`docs/supervisor.html`** (`python3 scripts/frame_supervisor.py --serve` or GitHub Pages) and load the `frame_spec.json` instead of regenerating new HTML.
+3. Diff edits back with `python3 scripts/frame_supervisor.py --diff orig.json supervised.json` (or **Copy Agent Changes**).
+
+## Audio Engine Preference (Natural Voiceover)
+Default fallback/robotic TTS sounds forced. Prefer natural-sounding Hindi/Hinglish/English voices:
+- **Best natural quality (free tiers/local):** **Google AI Studio TTS** (`aistudio` / Gemini TTS), **ElevenLabs** (`eleven_multilingual_v2`, low stability `0.38–0.46`, style `0.28–0.40`), or **local voice cloning via Kyutai Pocket-TTS / XTTS-v2** with a warm 10s human reference sample.
+- **Zero-key free fallback (much better than robotic `espeak`/`pyttsx3`):** **`edge-tts`** (e.g., `hi-IN-SwaraNeural`, `hi-IN-MadhurNeural`, `en-IN-NeerjaNeural`) or a **user-recorded `.mp3`/`.wav`** passed via `--input-audio`.
 
 ## Environment Setup
 Run once on any fresh VM or Linux/Debian machine:
