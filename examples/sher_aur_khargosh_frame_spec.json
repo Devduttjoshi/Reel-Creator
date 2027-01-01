@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "शेर और खरगोश — Clever Hare & The Lion",
+    "slug": "sher_aur_khargosh",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 18,
+    "aspectRatio": "9:16",
+    "primaryAction": "save",
+    "safeZones": {
+      "topPx": 180,
+      "bottomPx": 340,
+      "rightPx": 140,
+      "leftPx": 60
+    }
+  },
+  "beats": [
+    {
+      "id": "B1",
+      "label": "Hook: Mid-Action Tension",
+      "startSec": 0,
+      "endSec": 3.0,
+      "style": "collage-25d",
+      "transition": "cut",
+      "narration": "जंगल का सबसे ख़तरनाक शेर... एक छोटे से खरगोश से कैसे हार गया?",
+      "sfx": "thud @ 0.05s",
+      "status": "pending",
+      "notes": []
+    },
+    {
+      "id": "B2",
+      "label": "Pattern Interrupt: The Bluff",
+      "startSec": 3.0,
+      "endSec": 7.0,
+      "style": "character-acting",
+      "transition": "cut_the_curve",
+      "narration": "खरगोश डरा नहीं। उसने बोला — कुएँ में दूसरा शेर छुपा है!",
+      "sfx": "whoosh @ 3.0s",
+      "status": "pending",
+      "notes": []
+    },
+    {
+      "id": "B3",
+      "label": "Open Loop: The Reflection",
+      "startSec": 7.0,
+      "endSec": 11.5,
+      "style": "sketch-notebook",
+      "transition": "zoom_through",
+      "narration": "शेर ने नीचे झाँका — और पानी में अपना ही गुस्सैल चेहरा देखा।",
+      "sfx": "pop @ 7.2s",
+      "status": "pending",
+      "notes": []
+    },
+    {
+      "id": "B4",
+      "label": "Payoff: The Leap",
+      "startSec": 11.5,
+      "endSec": 15.0,
+      "style": "character-acting",
+      "transition": "flash_cut",
+      "narration": "गुस्से में वह बिना सोचे कुएँ में कूद पड़ा!",
+      "sfx": "thud @ 13.0s",
+      "status": "pending",
+      "notes": []
+    },
+    {
+      "id": "B5",
+      "label": "Moral + Seamless Loop",
+      "startSec": 15.0,
+      "endSec": 18.0,
+      "style": "editorial-motion",
+      "transition": "iris_wipe",
+      "narration": "ताक़त नहीं, अक्ल जीतती है — और यही वजह थी कि...",
+      "sfx": "chime @ 15.2s",
+      "status": "pending",
+      "notes": []
+    }
+  ],
+  "layers": [
+    {
+      "id": "bg_sky",
+      "name": "Night Sky Backdrop",
+      "kind": "background",
+      "zIndex": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "gradientTop": "#0f172a",
+        "gradientBottom": "#1e293b",
+        "accentGlow": "#f59e0b"
+      },
+      "keyframes": [
+        { "t": 0, "x": 540, "y": 960, "scale": 1, "rotation": 0, "opacity": 1, "easing": "linear" },
+        { "t": 11.5, "x": 540, "y": 960, "scale": 1, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 13.5, "x": 540, "y": 960, "scale": 1.05, "rotation": 0, "opacity": 1, "easing": "easeOutCubic" },
+        { "t": 18, "x": 540, "y": 960, "scale": 1, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "bg_moon",
+      "name": "Full Moon",
+      "kind": "shape",
+      "zIndex": 1,
+      "visible": true,
+      "locked": false,
+      "opacity": 0.95,
+      "props": {
+        "shape": "circle",
+        "width": 250,
+        "height": 250,
+        "fill": "#fef3c7",
+        "glow": "#fbbf24"
+      },
+      "keyframes": [
+        { "t": 0, "x": 790, "y": 380, "scale": 1.05, "rotation": 0, "opacity": 0.95, "easing": "easeInOutCubic" },
+        { "t": 7.0, "x": 710, "y": 330, "scale": 1.15, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 11.5, "x": 540, "y": 320, "scale": 1.25, "rotation": 0, "opacity": 0.9, "easing": "easeInOutCubic" },
+        { "t": 15.0, "x": 760, "y": 370, "scale": 1.08, "rotation": 0, "opacity": 0.95, "easing": "easeInOutCubic" },
+        { "t": 18, "x": 790, "y": 380, "scale": 1.05, "rotation": 0, "opacity": 0.95, "easing": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "bg_trees_far",
+      "name": "Far Jungle Canopy",
+      "kind": "prop",
+      "zIndex": 2,
+      "visible": true,
+      "locked": false,
+      "opacity": 0.85,
+      "props": {
+        "preset": "jungle_far",
+        "color": "#0b192c"
+      },
+      "keyframes": [
+        { "t": 0, "x": 540, "y": 1160, "scale": 1.05, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" },
+        { "t": 3.0, "x": 490, "y": 1160, "scale": 1.12, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" },
+        { "t": 7.0, "x": 570, "y": 1150, "scale": 1.18, "rotation": 0, "opacity": 0.78, "easing": "easeInOutCubic" },
+        { "t": 15.0, "x": 530, "y": 1170, "scale": 1.06, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" },
+        { "t": 18, "x": 540, "y": 1160, "scale": 1.05, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "bg_ground",
+      "name": "Forest Floor",
+      "kind": "shape",
+      "zIndex": 3,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "shape": "rect",
+        "width": 1400,
+        "height": 680,
+        "fill": "#14201f",
+        "stroke": "#29433d",
+        "radius": 0
+      },
+      "keyframes": [
+        { "t": 0, "x": 540, "y": 1620, "scale": 1, "rotation": 0, "opacity": 1, "easing": "linear" },
+        { "t": 7.0, "x": 540, "y": 1600, "scale": 1.06, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 15.0, "x": 540, "y": 1620, "scale": 1, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 18, "x": 540, "y": 1620, "scale": 1, "rotation": 0, "opacity": 1, "easing": "linear" }
+      ]
+    },
+    {
+      "id": "prop_well",
+      "name": "Ancient Stone Well",
+      "kind": "prop",
+      "zIndex": 4,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "preset": "stone_well",
+        "color": "#64748b"
+      },
+      "keyframes": [
+        { "t": 0, "x": 650, "y": 1350, "scale": 0.92, "rotation": 0, "opacity": 0.85, "easing": "easeOutCubic" },
+        { "t": 3.0, "x": 540, "y": 1320, "scale": 1.12, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 7.0, "x": 540, "y": 1160, "scale": 1.48, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 11.5, "x": 540, "y": 1240, "scale": 1.32, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 15.0, "x": 540, "y": 1360, "scale": 0.98, "rotation": 0, "opacity": 0.9, "easing": "easeInOutCubic" },
+        { "t": 18, "x": 650, "y": 1350, "scale": 0.92, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "prop_ripples",
+      "name": "Water Ripples",
+      "kind": "prop",
+      "zIndex": 5,
+      "visible": true,
+      "locked": false,
+      "opacity": 0,
+      "props": {
+        "preset": "ripples",
+        "color": "#38bdf8"
+      },
+      "keyframes": [
+        { "t": 0, "x": 540, "y": 1120, "scale": 0.6, "rotation": 0, "opacity": 0, "easing": "linear" },
+        { "t": 7.1, "x": 540, "y": 1110, "scale": 0.75, "rotation": 0, "opacity": 0.95, "easing": "easeOutCubic" },
+        { "t": 9.5, "x": 540, "y": 1110, "scale": 1.35, "rotation": 0, "opacity": 0.85, "easing": "easeInOutCubic" },
+        { "t": 11.4, "x": 540, "y": 1110, "scale": 1.0, "rotation": 0, "opacity": 0.5, "easing": "easeInOutCubic" },
+        { "t": 13.0, "x": 540, "y": 1150, "scale": 1.9, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 15.0, "x": 540, "y": 1150, "scale": 2.3, "rotation": 0, "opacity": 0, "easing": "easeOutCubic" }
+      ]
+    },
+    {
+      "id": "char_lion",
+      "name": "Lion (Bhasuraka)",
+      "kind": "character",
+      "zIndex": 6,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "preset": "lion",
+        "color": "#d97706",
+        "accent": "#78350f"
+      },
+      "keyframes": [
+        { "t": 0, "x": 160, "y": 1180, "scale": 1.35, "rotation": -4, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 1.1, "x": 380, "y": 1140, "scale": 1.42, "rotation": 3, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 3.0, "x": 300, "y": 1160, "scale": 1.08, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 7.0, "x": 540, "y": 980, "scale": 0.9, "rotation": 14, "opacity": 0.95, "easing": "easeInOutCubic" },
+        { "t": 11.4, "x": 500, "y": 960, "scale": 1.02, "rotation": -8, "opacity": 1, "easing": "easeInOutCubic" },
+        { "t": 12.1, "x": 520, "y": 760, "scale": 1.12, "rotation": 18, "opacity": 1, "easing": "easeOutCubic" },
+        { "t": 13.0, "x": 540, "y": 1160, "scale": 0.65, "rotation": 72, "opacity": 0.9, "easing": "easeInCubic" },
+        { "t": 13.6, "x": 540, "y": 1310, "scale": 0.25, "rotation": 110, "opacity": 0, "easing": "easeOutCubic" },
+        { "t": 17.9, "x": 160, "y": 1180, "scale": 1.35, "rotation": -4, "opacity": 0, "easing": "hold" },
+        { "t": 18.0, "x": 160, "y": 1180, "scale": 1.35, "rotation": -4, "opacity": 1, "easing": "linear" }
+      ]
+    },
+    {
+      "id": "char_hare",
+      "name": "Clever Hare (Khargosh)",
+      "kind": "character",
+      "zIndex": 7,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "preset": "hare",
+        "color": "#f8fafc",
+        "accent": "#fda4af"
+      },
+      "keyframes": [
+        { "t": 0, "x": 850, "y": 1270, "scale": 0.85, "rotation": 0, "opacity": 1, "easing": "easeOutCubic" },
+        { "t": 1.8, "x": 810, "y": 1220, "scale": 0.9, "rotation": -6, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 3.2, "x": 790, "y": 1240, "scale": 1.18, "rotation": -4, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 5.0, "x": 720, "y": 1180, "scale": 1.22, "rotation": 5, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 7.0, "x": 840, "y": 1250, "scale": 0.88, "rotation": 0, "opacity": 0.9, "easing": "easeInOutCubic" },
+        { "t": 11.5, "x": 870, "y": 1260, "scale": 0.82, "rotation": 0, "opacity": 0.8, "easing": "easeInOutCubic" },
+        { "t": 15.0, "x": 540, "y": 1180, "scale": 1.28, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 17.5, "x": 820, "y": 1260, "scale": 0.9, "rotation": 0, "opacity": 1, "easing": "easeInOutCubic" }
+      ]
+    },
+    {
+      "id": "fx_splash",
+      "name": "Splash Burst FX",
+      "kind": "prop",
+      "zIndex": 8,
+      "visible": true,
+      "locked": false,
+      "opacity": 0,
+      "props": {
+        "preset": "splash",
+        "color": "#bae6fd"
+      },
+      "keyframes": [
+        { "t": 0, "x": 540, "y": 1110, "scale": 0.3, "rotation": 0, "opacity": 0, "easing": "linear" },
+        { "t": 12.9, "x": 540, "y": 1110, "scale": 0.4, "rotation": 0, "opacity": 0, "easing": "hold" },
+        { "t": 13.05, "x": 540, "y": 1030, "scale": 1.45, "rotation": 8, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 14.3, "x": 540, "y": 980, "scale": 1.85, "rotation": 14, "opacity": 0, "easing": "easeOutCubic" }
+      ]
+    },
+    {
+      "id": "text_headline",
+      "name": "Hook / Moral Headline",
+      "kind": "text",
+      "zIndex": 9,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "text": "शेर से बड़ा दुश्मन कौन था?",
+        "fontSize": 66,
+        "color": "#fef08a",
+        "bgColor": "rgba(15, 23, 42, 0.72)",
+        "weight": 800,
+        "align": "center",
+        "maxWidth": 880,
+        "beatTexts": {
+          "B1": "शेर से बड़ा दुश्मन कौन था?",
+          "B2": "एक चाल… और खेल पलटा",
+          "B3": "कुएँ में कौन देख रहा था?",
+          "B4": "गुस्से में बिना सोचे छलांग!",
+          "B5": "ताक़त नहीं, अक्ल जीतती है"
+        }
+      },
+      "keyframes": [
+        { "t": 0, "x": 500, "y": 380, "scale": 0.88, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 0.35, "x": 500, "y": 360, "scale": 1.0, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 3.0, "x": 500, "y": 340, "scale": 0.94, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 3.3, "x": 500, "y": 355, "scale": 1.0, "rotation": 0, "opacity": 1, "easing": "easeOutCubic" },
+        { "t": 7.0, "x": 500, "y": 360, "scale": 1.04, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 11.5, "x": 500, "y": 350, "scale": 1.08, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 15.0, "x": 500, "y": 480, "scale": 1.12, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 18, "x": 500, "y": 470, "scale": 1.12, "rotation": 0, "opacity": 1, "easing": "linear" }
+      ]
+    },
+    {
+      "id": "text_caption",
+      "name": "Synced Caption (Safe Zone)",
+      "kind": "caption",
+      "zIndex": 10,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "props": {
+        "text": "जंगल का सबसे ख़तरनाक शेर...",
+        "fontSize": 46,
+        "color": "#ffffff",
+        "bgColor": "rgba(10, 14, 24, 0.82)",
+        "weight": 700,
+        "align": "center",
+        "maxWidth": 860,
+        "beatTexts": {
+          "B1": "शेर एक छोटे खरगोश से कैसे हार गया?",
+          "B2": "खरगोश बोला: कुएँ में दूसरा शेर है!",
+          "B3": "पानी में उसने अपना ही चेहरा देखा",
+          "B4": "गुस्से में बिना सोचे कूद पड़ा!",
+          "B5": "अक्ल जीतती है · Save this story"
+        }
+      },
+      "keyframes": [
+        { "t": 0, "x": 500, "y": 1440, "scale": 1, "rotation": 0, "opacity": 1, "easing": "easeOutCubic" },
+        { "t": 18, "x": 500, "y": 1440, "scale": 1, "rotation": 0, "opacity": 1, "easing": "linear" }
+      ]
+    },
+    {
+      "id": "text_badge",
+      "name": "Series Pill / Loop Tag",
+      "kind": "text",
+      "zIndex": 11,
+      "visible": true,
+      "locked": false,
+      "opacity": 0.92,
+      "props": {
+        "text": "पंचतंत्र · 18s Story",
+        "fontSize": 32,
+        "color": "#fde68a",
+        "bgColor": "rgba(120, 53, 15, 0.72)",
+        "weight": 700,
+        "align": "center",
+        "maxWidth": 520,
+        "beatTexts": {
+          "B1": "पंचतंत्र · 01",
+          "B2": "पंचतंत्र · 02",
+          "B3": "पंचतंत्र · 03",
+          "B4": "पंचतंत्र · 04",
+          "B5": "Save for next story"
+        }
+      },
+      "keyframes": [
+        { "t": 0, "x": 500, "y": 240, "scale": 1, "rotation": 0, "opacity": 0.92, "easing": "easeOutCubic" },
+        { "t": 15.0, "x": 500, "y": 240, "scale": 1.06, "rotation": 0, "opacity": 1, "easing": "easeOutBack" },
+        { "t": 18, "x": 500, "y": 240, "scale": 1, "rotation": 0, "opacity": 0.92, "easing": "easeInOutCubic" }
+      ]
+    }
+  ]
+}

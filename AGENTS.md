@@ -54,6 +54,13 @@ Apply this ruleset whenever scripting, storyboarding, editing, reviewing, genera
 - **3D:** `Babylon.js` (Apache-2.0, full WebGL/WebGPU engine), `PlayCanvas` (MIT engine + browser visual editor + SuperSplat), `Theatre.js` (visual keyframe timeline on top of Three.js/DOM).
 - **2D / Programmatic Video:** `Motion Canvas` / `Revideo` (MIT, headless `renderVideo()`), `HyperFrames` (Apache-2.0, HTML/CSS/GSAP → MP4). *(Avoid Rive/Spline free tiers for clean MP4 exports — Rive adds a splash screen and requires paid plans for MP4; Spline requires Pro for video/GLTF export.)*
 
+## Layered Frame Supervision (Before Final Render)
+To let the user supervise every layer, asset, and movement before rendering:
+1. Generate a layered `frame_spec.json` (see `examples/sher_aur_khargosh_frame_spec.json`) with every visual asset on its own layer (`zIndex`, `props`, `beatTexts`) and every movement as explicit keyframes (`t`, `x`, `y`, `scale`, `rotation`, `opacity`, `easing`).
+2. Validate it against schema & Reel Generation Rules: `python3 scripts/frame_supervisor.py --check <spec.json>`.
+3. Open it in **`docs/supervisor.html`** (`python3 scripts/frame_supervisor.py --serve` or GitHub Pages) so the user can scrub frame-by-frame, drag layers, alter keyframes/presets, pin frame notes, and approve beats.
+4. Diff user edits back into the pipeline with `python3 scripts/frame_supervisor.py --diff orig.json supervised.json` (or the UI's **Copy Agent Changes** button).
+
 ## Environment Setup
 Run once on any fresh VM or Linux/Debian machine:
 ```bash
