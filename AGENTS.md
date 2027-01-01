@@ -43,10 +43,10 @@ Apply this ruleset whenever scripting, storyboarding, editing, reviewing, genera
    - **End on the payoff or loop it back.** Cut right after the final insight—or phrase the closing line so it flows smoothly into the opening sentence.
    - **Keep your CTA light.** If you ask viewers to do something, tie it to the content (e.g., "Save this before your next edit") rather than stacking follow, like, share, and comment requests.
 
-## Shared Video & Animation Skills (`.agents/skills/` — 15 streamlined core skills, 1.51 MB)
-- **Omni Animate Studio core (MIT, 9 skills):** `kinetic-story-director` (local Canvas2D engine, `rig2d.js`, `maps.js`, `props.js`, `animal-story` template), `character-acting-2d`, `multi-style-motion-gfx`, `elevenlabs-sound-director` (also supports `--input-audio`, `--fallback-tts`, `aistudio`, `pockettts`), `visual-motion-critic`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `captions-overlay`.
+## Shared Video & Animation Skills (`.agents/skills/` — 12 core skills, ~1.40 MB)
+- **Omni Animate Studio core (MIT, 9 skills):** `kinetic-story-director` (local Canvas2D engine, `rig2d.js`, `maps.js`, `props.js`, `animal-story` template), `character-acting-2d`, `multi-style-motion-gfx`, `elevenlabs-sound-director` (supports `--input-audio`, `--fallback-tts`, `aistudio`, `pockettts`), `visual-motion-critic`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `captions-overlay`.
 - **Remotion consolidated router (1 skill, replaces 14 duplicated folders):** `remotion-best-practices` (covers create, markup, captions, maps, render, studio, multimedia, interactivity).
-- **Creative / 3D / Code-Film (5 skills):** `vidtsx-2d-generator` (self-contained 2D Remotion TSX rules), `animation-basics` (12 principles of animation), `algorithmic-art` (generative Canvas/p5.js art), `lemo-opuscar` (launcher for 66 code-film styles), `blender-mcp` (companion guide for `ahujasid/mcp-for-blender`; live MCP requires a local desktop Blender GUI).
+- **Creative (2 skills):** `vidtsx-2d-generator` (self-contained 2D Remotion TSX rules), `animation-basics` (12 principles of animation).
 
 *(Plus 17 built-in skills: `shot-director`, `still-to-film`, `rea-video`, `watch`, `ffmpeg-skill`, and 13 `threejs-*` skills.)*
 
@@ -54,16 +54,18 @@ Apply this ruleset whenever scripting, storyboarding, editing, reviewing, genera
 - **3D:** `Babylon.js` (Apache-2.0, full WebGL/WebGPU engine), `PlayCanvas` (MIT engine + browser visual editor + SuperSplat), `Theatre.js` (visual keyframe timeline on top of Three.js/DOM).
 - **2D / Programmatic Video:** `Motion Canvas` / `Revideo` (MIT, headless `renderVideo()`), `HyperFrames` (Apache-2.0, HTML/CSS/GSAP → MP4). *(Avoid Rive/Spline free tiers for clean MP4 exports — Rive adds a splash screen and requires paid plans for MP4; Spline requires Pro for video/GLTF export.)*
 
-## Layered Frame Supervision (On-Demand Only — Save Tokens)
-Do **not** generate or rebuild HTML pages (like `supervisor.html`) for every render. Only build/open an HTML supervisor page when the user **explicitly asks to edit or visually supervise** a reel:
-1. Default render path: emit/edit `frame_spec.json` directly and render via CLI (`scripts/frame_supervisor.py --check` / render script) — zero HTML generation.
-2. When the user explicitly asks to edit/supervise visually: open the existing **`docs/supervisor.html`** (`python3 scripts/frame_supervisor.py --serve` or GitHub Pages) and load the `frame_spec.json` instead of regenerating new HTML.
-3. Diff edits back with `python3 scripts/frame_supervisor.py --diff orig.json supervised.json` (or **Copy Agent Changes**).
+## Layered Frame Supervision (HTML Generation DISABLED)
+**HTML page generation is disabled by default** to save tokens. Do **not** generate, rebuild, or edit `supervisor.html`, `index.html`, or any new HTML page during renders unless the user **explicitly asks to edit HTML or visually supervise**.
+1. Default render path: emit/edit `frame_spec.json` directly and render via CLI (`scripts/frame_supervisor.py --check` / render script).
+2. Diff edits back with `python3 scripts/frame_supervisor.py --diff orig.json supervised.json`.
 
-## Audio Engine Preference (Natural Voiceover)
-Default fallback/robotic TTS sounds forced. Prefer natural-sounding Hindi/Hinglish/English voices:
-- **Best natural quality (free tiers/local):** **Google AI Studio TTS** (`aistudio` / Gemini TTS), **ElevenLabs** (`eleven_multilingual_v2`, low stability `0.38–0.46`, style `0.28–0.40`), or **local voice cloning via Kyutai Pocket-TTS / XTTS-v2** with a warm 10s human reference sample.
-- **Zero-key free fallback (much better than robotic `espeak`/`pyttsx3`):** **`edge-tts`** (e.g., `hi-IN-SwaraNeural`, `hi-IN-MadhurNeural`, `en-IN-NeerjaNeural`) or a **user-recorded `.mp3`/`.wav`** passed via `--input-audio`.
+## Default Audio Engine: `edge-tts`
+Use **`edge-tts`** as the default TTS engine for Hindi/Hinglish/English voiceovers (zero-key, natural neural voices; avoid robotic `espeak`/`pyttsx3`/`piper` fallbacks):
+- Hindi Female (default): **`hi-IN-SwaraNeural`**
+- Hindi Male: **`hi-IN-MadhurNeural`**
+- Indian English Female: **`en-IN-NeerjaNeural`**
+- Indian English Male: **`en-IN-PrabhatNeural`**
+- Optional upgrades when explicitly requested: user-recorded `.mp3`/`.wav` (`--input-audio`), Google AI Studio TTS (`aistudio` / `gemini-2.5-flash-preview-tts`), or ElevenLabs (`eleven_multilingual_v2`, stability `0.38–0.46`, style `0.28–0.40`).
 
 ## Environment Setup
 Run once on any fresh VM or Linux/Debian machine:
